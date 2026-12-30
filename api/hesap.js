@@ -5,6 +5,7 @@ const sc = promisify(scrypt);
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const ANAHTAR = ['gg-ilerleme', 'gg-eglence', 'gg-magaza', 'gg-profil'];
+const ADMIN = ['mete', 'doruk']; // hesap adları, sade() halleriyle
 const GUN = 86400, OTURUM = 180 * GUN;
 
 const db = async (...k) => {
@@ -139,7 +140,27 @@ const isler = {
     r.M = {}; // okunmamış mesaj sayıları
     for (let i = 0; i < O.length; i += 2) r.M[O[i]] = +O[i + 1];
     if (kodum) r.kodum = await kodAl(id);
+    if (ADMIN.includes(id)) { const [n, g] = await db('MGET', 'b:no', 'b:g:' + id); r.B = Math.max(0, (+n || 0) - (+g || 0)); }
     return r;
+  },
+  // Hata bildirimi: adminlerin mesaj kutusuna düşer, en fazla 300 tane tutulur.
+  async bildir({ t, m, b }) {
+    const id = await kimlik(t), sil = s => String(s || '').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e]/g, ' ').trim();
+    m = sil(m).slice(0, 500);
+    if (m.length < 10) throw hata(400, 'Biraz daha anlat: nerede oldu, ne yapıyordun?');
+    await sinir('r:b:' + id, 6, 3600);
+    const ad = JSON.parse(await db('GET', 'h:' + id)).ad, no = await db('INCR', 'b:no');
+    await toplu(['HSET', 'b:h', no, JSON.stringify({ no, ad, m, b: sil(b).slice(0, 120), z: Date.now() })], ['HDEL', 'b:h', no - 300]);
+    return {};
+  },
+  // Sadece adminler: açık hatalar. sil verilirse o hata çözüldü sayılıp silinir.
+  async hatalar({ t, sil }) {
+    const id = await kimlik(t);
+    if (!ADMIN.includes(id)) throw hata(403, 'Bunu sadece adminler görebilir.');
+    if (sil) await db('HDEL', 'b:h', sil | 0);
+    const [no, L] = await toplu(['GET', 'b:no'], ['HVALS', 'b:h']);
+    await db('SET', 'b:g:' + id, +no || 0);
+    return { H: L.map(x => JSON.parse(x)).sort((a, b) => b.no - a.no) };
   },
   // Özel mesaj: m varsa gönderir, her durumda konuşmayı döndürür. Sadece arkadaşlar yazışabilir.
   async mesaj({ t, kim, m }) {
