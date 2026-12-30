@@ -133,8 +133,8 @@ const isler = {
     const id = await kimlik(t);
     if (kapat) { await db('DEL', 'p:' + id); return {}; }
     p = p && typeof p === 'object' ? p : {};
-    const ben = { d: ['menu', 'hikaye', 'eglence'].includes(p.d) ? p.d : 'menu' };
-    if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(4, Math.max(1, p.n | 0)), o: p.o ? 1 : 0 });
+    const ben = { d: ['menu', 'hikaye', 'eglence', 'vs'].includes(p.d) ? p.d : 'menu' };
+    if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(6, Math.max(1, p.n | 0)), x: p.x === 6 ? 6 : 4, o: p.o ? 1 : 0 });
     const [, h, o] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id]);
     const r = await liste(h), O = Array.isArray(o) ? o : Object.entries(o || {}).flat();
     r.M = {}; // okunmamış mesaj sayıları
