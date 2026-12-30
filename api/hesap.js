@@ -117,6 +117,8 @@ const kodAl = async id => {
 };
 
 const isler = {
+  // Yılbaşı ağacı saati buradan okur; bilgisayarın saatini ileri almak hediye açmaz.
+  async saat() { return { z: Date.now() }; },
   async kayit({ ad, sifre, d }, ip) {
     ad = String(ad || '').normalize('NFC').trim();
     if (!/^[A-Za-z0-9çğıöşüÇĞİÖŞÜ_]{3,14}$/.test(ad)) throw hata(400, 'Kullanıcı adı 3-14 karakter olsun. Harf, rakam ve _ kullanabilirsin.');
