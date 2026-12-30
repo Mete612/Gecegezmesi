@@ -68,7 +68,7 @@ for i=2,#KEYS do redis.call('ZADD',KEYS[i],ARGV[i+1],ARGV[1]) end return 1`;
 const puanlar = d => {
   const js = k => { try { return JSON.parse(d[k] || '{}') || {}; } catch { return {}; } };
   const p = js('gg-profil'), st = p.st || {}, n = (x, en = 1e7) => Math.max(0, Math.min(en, Math.floor(+x) || 0));
-  return [n(st.o), n(st.d, 60), st.f ? 22 : n(js('gg-ilerleme').ac, 22), n(st.vg), n(new Set(Array.isArray(p.b) ? p.b : []).size, 27), n(st.t), n(st.m)];
+  return [n(st.o), n(st.d, 60), st.f ? 22 : n(js('gg-ilerleme').ac, 22), n(st.vg), n(new Set(Array.isArray(p.b) ? p.b : []).size, 31), n(st.t), n(st.m)];
 };
 const puanYaz = (id, ad, d, z) => {
   const P = puanlar(d), K = KATEGORI.slice(0, P.length); if (z) { K.push('yeni'); P.push(z); }
