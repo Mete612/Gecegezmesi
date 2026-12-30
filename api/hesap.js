@@ -91,10 +91,12 @@ const eskileriEkle = async () => {
 const tablo = {}; // kısa süreli önbellek: herkes aynı anda açsa da veri tabanı yorulmaz
 
 // Arkadaşların görebildiği profil: simge, renk, ünvan, söz, başarımlar, sayılar
-const vitrin = d => {
+// Admin simgesi, rengi ve ünvanı başkasının profilinden ayıklanır.
+const vitrin = (d, kim) => {
+  const am = ADMIN.includes(kim), oz = x => /^adm/.test(x) && !am ? '' : x;
   const js = k => { try { return JSON.parse(d[k] || '{}'); } catch { return {}; } };
   const p = js('gg-profil'), st = p.st || {}, id = x => typeof x === 'string' && /^[a-z0-9]{1,10}$/.test(x) ? x : '', n = x => Math.max(0, Math.min(1e9, Math.floor(+x) || 0));
-  return JSON.stringify({ s: id(p.s) || 'bas', r: n(p.r) % 8, u: id(p.u), z: String(p.z || '').slice(0, 40), b: (Array.isArray(p.b) ? p.b : []).map(id).filter(Boolean).slice(0, 60), n: [n(st.o), st.f ? 22 : n(js('gg-ilerleme').ac), n(st.d)] });
+  return JSON.stringify({ s: oz(id(p.s)) || 'bas', r: n(p.r) % (am ? 10 : 8), u: oz(id(p.u)), z: String(p.z || '').slice(0, 40), b: (Array.isArray(p.b) ? p.b : []).map(id).filter(Boolean).slice(0, 60), n: [n(st.o), st.f ? 22 : n(js('gg-ilerleme').ac), n(st.d)] });
 };
 // a:<id> = { arkadaşId: '1|Ad' (arkadaş) ya da '0|Ad' (gelen istek) }
 const liste = async h => {
@@ -126,7 +128,7 @@ const isler = {
     if (await db('SET', 'h:' + id, h, 'NX') !== 'OK') throw hata(409, 'Bu kullanıcı adı alınmış. Başka bir ad dene.');
     const t = await oturumAc(id);
     const v = await db('EVAL', YAZ, 1, 'k:' + id, 0, ozet(t).slice(0, 16), JSON.stringify(d));
-    await toplu(['SET', 'q:' + id, vitrin(d)], puanYaz(id, ad, d, Date.now()));
+    await toplu(['SET', 'q:' + id, vitrin(d, id)], puanYaz(id, ad, d, Date.now()));
     return { ad, t, v, d };
   },
   async giris({ ad, sifre }, ip) {
@@ -150,7 +152,7 @@ const isler = {
     const y = await db('EVAL', YAZ, 1, 'k:' + id, v | 0, ozet(t).slice(0, 16), JSON.stringify(d = temizle(d)));
     if (y < 0) throw hata(409, 'Kayıt başka cihazda değişmiş.');
     const ad = await db('HGET', 'L:ad', id) || JSON.parse(await db('GET', 'h:' + id)).ad;
-    await toplu(['SET', 'q:' + id, vitrin(d)], puanYaz(id, ad, d));
+    await toplu(['SET', 'q:' + id, vitrin(d, id)], puanYaz(id, ad, d));
     return { v: y };
   },
   async cikis({ t }) {
