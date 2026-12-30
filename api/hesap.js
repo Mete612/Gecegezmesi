@@ -73,6 +73,7 @@ const liste = async h => {
   if (A.length) (await db('MGET', ...A.map(x => 'p:' + x.id), ...A.map(x => 'q:' + x.id))).forEach((s, i) => { if (s) A[i % A.length][i < A.length ? 'p' : 'q'] = JSON.parse(s); });
   return { A, I };
 };
+const oda = (a, b) => 'm:' + [a, b].sort().join('/');
 const kodAl = async id => {
   for (let i = 0; i < 6; i++) {
     const v = await db('GET', 'f:' + id);
@@ -133,10 +134,27 @@ const isler = {
     p = p && typeof p === 'object' ? p : {};
     const ben = { d: ['menu', 'hikaye', 'eglence'].includes(p.d) ? p.d : 'menu' };
     if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(4, Math.max(1, p.n | 0)), o: p.o ? 1 : 0 });
-    const [, h] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id]);
-    const r = await liste(h);
+    const [, h, o] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id]);
+    const r = await liste(h), O = Array.isArray(o) ? o : Object.entries(o || {}).flat();
+    r.M = {}; // okunmamış mesaj sayıları
+    for (let i = 0; i < O.length; i += 2) r.M[O[i]] = +O[i + 1];
     if (kodum) r.kodum = await kodAl(id);
     return r;
+  },
+  // Özel mesaj: m varsa gönderir, her durumda konuşmayı döndürür. Sadece arkadaşlar yazışabilir.
+  async mesaj({ t, kim, m }) {
+    const id = await kimlik(t); kim = String(kim);
+    const s = await db('HGET', 'a:' + id, kim);
+    if (!s || s[0] !== '1') throw hata(403, 'Sadece arkadaşlarınla mesajlaşabilirsin.');
+    const o = oda(id, kim);
+    if (m != null) {
+      m = String(m).replace(/[\u0000-\u001f\u007f\u202a-\u202e]/g, ' ').trim().slice(0, 200);
+      if (!m) throw hata(400, 'Mesaj boş.');
+      await sinir('r:m:' + id, 25, 60);
+      await toplu(['LPUSH', o, JSON.stringify([id, m, Date.now()])], ['LTRIM', o, 0, 59], ['EXPIRE', o, 30 * GUN], ['HINCRBY', 'n:' + kim, id, 1], ['EXPIRE', 'n:' + kim, 30 * GUN]);
+    }
+    const [L] = await toplu(['LRANGE', o, 0, 59], ['HDEL', 'n:' + id, kim]);
+    return { L: L.reverse().map(x => { const [k, y, z] = JSON.parse(x); return { b: k === id ? 1 : 0, m: y, z }; }) };
   },
   async ekle({ t, kod }) {
     const id = await kimlik(t);
@@ -166,7 +184,7 @@ const isler = {
   async sil({ t, kim }) {
     const id = await kimlik(t); kim = String(kim);
     const s = await db('HGET', 'a:' + id, kim);
-    if (s) await toplu(['HDEL', 'a:' + id, kim], ...(s[0] === '1' ? [['HDEL', 'a:' + kim, id]] : []));
+    if (s) await toplu(['HDEL', 'a:' + id, kim], ...(s[0] === '1' ? [['HDEL', 'a:' + kim, id], ['DEL', oda(id, kim)], ['HDEL', 'n:' + id, kim], ['HDEL', 'n:' + kim, id]] : []));
     return {};
   }
 };
