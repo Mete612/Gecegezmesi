@@ -13,6 +13,14 @@ const db = async (...k) => {
   if (!r.ok || j.error) throw new Error('db ' + (j.error || r.status));
   return j.result;
 };
+// Birden çok komutu tek istekte yollar.
+const toplu = async (...L) => {
+  const r = await fetch(URL_ + '/pipeline', { method: 'POST', headers: { Authorization: 'Bearer ' + TOK }, body: JSON.stringify(L.map(k => k.map(String))) });
+  const j = await r.json();
+  const e = Array.isArray(j) ? j.find(x => x.error) : j;
+  if (!r.ok || e) throw new Error('db ' + (e && e.error || r.status));
+  return j.map(x => x.result);
+};
 const ozet = s => createHash('sha256').update(s).digest('hex');
 // Mete = mete = METE, İlko = ilko = Ilko
 const sade = ad => ad.normalize('NFC').toLocaleLowerCase('tr').replace(/ı/g, 'i');
@@ -52,6 +60,23 @@ const YAZ = `local v=redis.call('HGET',KEYS[1],'v') or '0'
 if v~=ARGV[1] and redis.call('HGET',KEYS[1],'s')~=ARGV[2] then return -1 end
 redis.call('HSET',KEYS[1],'v',v+1,'d',ARGV[3],'s',ARGV[2]) return v+1`;
 
+// a:<id> = { arkadaşId: '1|Ad' (arkadaş) ya da '0|Ad' (gelen istek) }
+const liste = async h => {
+  const L = Array.isArray(h) ? h : Object.entries(h || {}).flat(), A = [], I = [];
+  for (let i = 0; i < L.length; i += 2) (L[i + 1][0] === '1' ? A : I).push({ id: L[i], ad: L[i + 1].slice(2) });
+  if (A.length) (await db('MGET', ...A.map(x => 'p:' + x.id))).forEach((s, i) => { if (s) A[i].p = JSON.parse(s); });
+  return { A, I };
+};
+const kodAl = async id => {
+  for (let i = 0; i < 6; i++) {
+    const v = await db('GET', 'f:' + id);
+    if (v) return v;
+    const k = [...randomBytes(6)].map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b & 31]).join('');
+    if (await db('SET', 'c:' + k, id, 'NX') === 'OK' && await db('SET', 'f:' + id, k, 'NX') !== 'OK') await db('DEL', 'c:' + k);
+  }
+  throw new Error('kod uretilemedi');
+};
+
 const isler = {
   async kayit({ ad, sifre, d }, ip) {
     ad = String(ad || '').normalize('NFC').trim();
@@ -88,7 +113,54 @@ const isler = {
     if (y < 0) throw hata(409, 'Kayıt başka cihazda değişmiş.');
     return { v: y };
   },
-  async cikis({ t }) { await db('DEL', 'o:' + ozet(String(t))); return {}; }
+  async cikis({ t }) {
+    const o = 'o:' + ozet(String(t)), id = await db('GET', o);
+    await db('DEL', o, ...(id ? ['p:' + id] : []));
+    return {};
+  },
+  // Durumunu bildirir, arkadaş listesini ve kimin aktif olduğunu alır.
+  async sosyal({ t, p, kodum, kapat }) {
+    const id = await kimlik(t);
+    if (kapat) { await db('DEL', 'p:' + id); return {}; }
+    p = p && typeof p === 'object' ? p : {};
+    const ben = { d: ['menu', 'hikaye', 'eglence'].includes(p.d) ? p.d : 'menu' };
+    if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(4, Math.max(1, p.n | 0)), o: p.o ? 1 : 0 });
+    const [, h] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id]);
+    const r = await liste(h);
+    if (kodum) r.kodum = await kodAl(id);
+    return r;
+  },
+  async ekle({ t, kod }) {
+    const id = await kimlik(t);
+    kod = String(kod || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (kod.length !== 6) throw hata(400, 'Arkadaş kodu 6 karakter olmalı.');
+    await sinir('r:e:' + id, 30, 600);
+    const o = await db('GET', 'c:' + kod);
+    if (!o) throw hata(404, 'Bu kodla kimse yok. Kodu kontrol et.');
+    if (o === id) throw hata(400, 'Bu senin kodun. Arkadaşınınkini yaz.');
+    const [bende, onda, n, h1, h2] = await toplu(['HGET', 'a:' + id, o], ['HGET', 'a:' + o, id], ['HLEN', 'a:' + o], ['GET', 'h:' + id], ['GET', 'h:' + o]);
+    const adim = JSON.parse(h1).ad, adi = JSON.parse(h2).ad;
+    if (bende && bende[0] === '1') return { m: adi + ' zaten arkadaşın.' };
+    if (bende) return isler.kabul({ t, kim: o });
+    if (onda && onda[0] === '0') return { m: adi + ' isteğini zaten aldı, kabul etmesi lazım.' };
+    if (n >= 100) throw hata(400, adi + ' için arkadaş listesi dolu.');
+    await db('HSET', 'a:' + o, id, '0|' + adim);
+    return { m: adi + ' kişisine istek gitti. Kabul edince listende çıkar.' };
+  },
+  async kabul({ t, kim }) {
+    const id = await kimlik(t); kim = String(kim);
+    const [s, h, n] = await toplu(['HGET', 'a:' + id, kim], ['GET', 'h:' + id], ['HLEN', 'a:' + kim]);
+    if (!s) throw hata(404, 'Bu istek artık yok.');
+    if (n >= 200) throw hata(400, 'Onun arkadaş listesi dolu.');
+    await toplu(['HSET', 'a:' + id, kim, '1|' + s.slice(2)], ['HSET', 'a:' + kim, id, '1|' + JSON.parse(h).ad]);
+    return { m: s.slice(2) + ' artık arkadaşın.' };
+  },
+  async sil({ t, kim }) {
+    const id = await kimlik(t); kim = String(kim);
+    const s = await db('HGET', 'a:' + id, kim);
+    if (s) await toplu(['HDEL', 'a:' + id, kim], ...(s[0] === '1' ? [['HDEL', 'a:' + kim, id]] : []));
+    return {};
+  }
 };
 
 module.exports = async (req, res) => {
