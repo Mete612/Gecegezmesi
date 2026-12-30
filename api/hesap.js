@@ -4,7 +4,7 @@ const { promisify } = require('node:util');
 const sc = promisify(scrypt);
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const ANAHTAR = ['gg-ilerleme', 'gg-eglence', 'gg-magaza'];
+const ANAHTAR = ['gg-ilerleme', 'gg-eglence', 'gg-magaza', 'gg-profil'];
 const GUN = 86400, OTURUM = 180 * GUN;
 
 const db = async (...k) => {
@@ -60,11 +60,17 @@ const YAZ = `local v=redis.call('HGET',KEYS[1],'v') or '0'
 if v~=ARGV[1] and redis.call('HGET',KEYS[1],'s')~=ARGV[2] then return -1 end
 redis.call('HSET',KEYS[1],'v',v+1,'d',ARGV[3],'s',ARGV[2]) return v+1`;
 
+// Arkadaşların görebildiği profil: simge, renk, ünvan, söz, başarımlar, sayılar
+const vitrin = d => {
+  const js = k => { try { return JSON.parse(d[k] || '{}'); } catch { return {}; } };
+  const p = js('gg-profil'), st = p.st || {}, id = x => typeof x === 'string' && /^[a-z0-9]{1,10}$/.test(x) ? x : '', n = x => Math.max(0, Math.min(1e9, Math.floor(+x) || 0));
+  return JSON.stringify({ s: id(p.s) || 'bas', r: n(p.r) % 8, u: id(p.u), z: String(p.z || '').slice(0, 40), b: (Array.isArray(p.b) ? p.b : []).map(id).filter(Boolean).slice(0, 60), n: [n(st.o), st.f ? 22 : n(js('gg-ilerleme').ac), n(st.d)] });
+};
 // a:<id> = { arkadaşId: '1|Ad' (arkadaş) ya da '0|Ad' (gelen istek) }
 const liste = async h => {
   const L = Array.isArray(h) ? h : Object.entries(h || {}).flat(), A = [], I = [];
   for (let i = 0; i < L.length; i += 2) (L[i + 1][0] === '1' ? A : I).push({ id: L[i], ad: L[i + 1].slice(2) });
-  if (A.length) (await db('MGET', ...A.map(x => 'p:' + x.id))).forEach((s, i) => { if (s) A[i].p = JSON.parse(s); });
+  if (A.length) (await db('MGET', ...A.map(x => 'p:' + x.id), ...A.map(x => 'q:' + x.id))).forEach((s, i) => { if (s) A[i % A.length][i < A.length ? 'p' : 'q'] = JSON.parse(s); });
   return { A, I };
 };
 const kodAl = async id => {
@@ -89,6 +95,7 @@ const isler = {
     if (await db('SET', 'h:' + id, h, 'NX') !== 'OK') throw hata(409, 'Bu kullanıcı adı alınmış. Başka bir ad dene.');
     const t = await oturumAc(id);
     const v = await db('EVAL', YAZ, 1, 'k:' + id, 0, ozet(t).slice(0, 16), JSON.stringify(d));
+    await db('SET', 'q:' + id, vitrin(d));
     return { ad, t, v, d };
   },
   async giris({ ad, sifre }, ip) {
@@ -109,8 +116,9 @@ const isler = {
   },
   async yaz({ t, v, d }) {
     const id = await kimlik(t);
-    const y = await db('EVAL', YAZ, 1, 'k:' + id, v | 0, ozet(t).slice(0, 16), JSON.stringify(temizle(d)));
+    const y = await db('EVAL', YAZ, 1, 'k:' + id, v | 0, ozet(t).slice(0, 16), JSON.stringify(d = temizle(d)));
     if (y < 0) throw hata(409, 'Kayıt başka cihazda değişmiş.');
+    await db('SET', 'q:' + id, vitrin(d));
     return { v: y };
   },
   async cikis({ t }) {
