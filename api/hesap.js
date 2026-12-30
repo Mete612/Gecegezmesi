@@ -4,7 +4,7 @@ const { promisify } = require('node:util');
 const sc = promisify(scrypt);
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const ANAHTAR = ['gg-ilerleme', 'gg-eglence', 'gg-magaza', 'gg-profil'];
+const ANAHTAR = ['gg-ilerleme', 'gg-eglence', 'gg-magaza', 'gg-profil', 'gg-sezon'];
 const ADMIN = ['mete', 'doruk']; // hesap adları, sade() halleriyle
 const GUN = 86400, OTURUM = 180 * GUN;
 
