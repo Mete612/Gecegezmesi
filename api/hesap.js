@@ -61,6 +61,35 @@ const YAZ = `local v=redis.call('HGET',KEYS[1],'v') or '0'
 if v~=ARGV[1] and redis.call('HGET',KEYS[1],'s')~=ARGV[2] then return -1 end
 redis.call('HSET',KEYS[1],'v',v+1,'d',ARGV[3],'s',ARGV[2]) return v+1`;
 
+// Liderlik tablosu: her kategori bir sıralı küme (L:<kategori>), adlar L:ad içinde. Hepsi tek komutta yazılır.
+const KATEGORI = ['zombi', 'dalga', 'hikaye', 'vs', 'basarim', 'sure', 'yol', 'yeni'];
+const PUAN = `redis.call('HSET',KEYS[1],ARGV[1],ARGV[2])
+for i=2,#KEYS do redis.call('ZADD',KEYS[i],ARGV[i+1],ARGV[1]) end return 1`;
+const puanlar = d => {
+  const js = k => { try { return JSON.parse(d[k] || '{}') || {}; } catch { return {}; } };
+  const p = js('gg-profil'), st = p.st || {}, n = (x, en = 1e7) => Math.max(0, Math.min(en, Math.floor(+x) || 0));
+  return [n(st.o), n(st.d, 60), st.f ? 22 : n(js('gg-ilerleme').ac, 22), n(st.vg), n(new Set(Array.isArray(p.b) ? p.b : []).size, 27), n(st.t), n(st.m)];
+};
+const puanYaz = (id, ad, d, z) => {
+  const P = puanlar(d), K = KATEGORI.slice(0, P.length); if (z) { K.push('yeni'); P.push(z); }
+  return ['EVAL', PUAN, K.length + 1, 'L:ad', ...K.map(k => 'L:' + k), id, ad, ...P];
+};
+// Tablo gelmeden önce açılmış hesapları bir kereliğine ekler.
+const eskileriEkle = async () => {
+  if (await db('SET', 'L:kur', '1', 'NX', 'EX', 60) !== 'OK') return;
+  let c = '0';
+  do {
+    const [n, K] = await db('SCAN', c, 'MATCH', 'h:*', 'COUNT', 200); c = String(n);
+    if (K.length) {
+      const L = await toplu(...K.flatMap(k => [['GET', k], ['HGET', 'k:' + k.slice(2), 'd']]));
+      const Y = K.map((k, i) => { const h = JSON.parse(L[i * 2] || 'null'); let d = {}; try { d = JSON.parse(L[i * 2 + 1] || '{}'); } catch {} return h && puanYaz(k.slice(2), h.ad, d, h.t || 1); }).filter(Boolean);
+      if (Y.length) await toplu(...Y);
+    }
+  } while (c !== '0');
+  await db('SET', 'L:tamam', '1');
+};
+const tablo = {}; // kısa süreli önbellek: herkes aynı anda açsa da veri tabanı yorulmaz
+
 // Arkadaşların görebildiği profil: simge, renk, ünvan, söz, başarımlar, sayılar
 const vitrin = d => {
   const js = k => { try { return JSON.parse(d[k] || '{}'); } catch { return {}; } };
@@ -97,7 +126,7 @@ const isler = {
     if (await db('SET', 'h:' + id, h, 'NX') !== 'OK') throw hata(409, 'Bu kullanıcı adı alınmış. Başka bir ad dene.');
     const t = await oturumAc(id);
     const v = await db('EVAL', YAZ, 1, 'k:' + id, 0, ozet(t).slice(0, 16), JSON.stringify(d));
-    await db('SET', 'q:' + id, vitrin(d));
+    await toplu(['SET', 'q:' + id, vitrin(d)], puanYaz(id, ad, d, Date.now()));
     return { ad, t, v, d };
   },
   async giris({ ad, sifre }, ip) {
@@ -120,7 +149,8 @@ const isler = {
     const id = await kimlik(t);
     const y = await db('EVAL', YAZ, 1, 'k:' + id, v | 0, ozet(t).slice(0, 16), JSON.stringify(d = temizle(d)));
     if (y < 0) throw hata(409, 'Kayıt başka cihazda değişmiş.');
-    await db('SET', 'q:' + id, vitrin(d));
+    const ad = await db('HGET', 'L:ad', id) || JSON.parse(await db('GET', 'h:' + id)).ad;
+    await toplu(['SET', 'q:' + id, vitrin(d)], puanYaz(id, ad, d));
     return { v: y };
   },
   async cikis({ t }) {
@@ -131,16 +161,35 @@ const isler = {
   // Durumunu bildirir, arkadaş listesini ve kimin aktif olduğunu alır.
   async sosyal({ t, p, kodum, kapat }) {
     const id = await kimlik(t);
-    if (kapat) { await db('DEL', 'p:' + id); return {}; }
+    if (kapat) { await toplu(['DEL', 'p:' + id], ['ZREM', 'L:acik', id]); return {}; }
     p = p && typeof p === 'object' ? p : {};
     const ben = { d: ['menu', 'hikaye', 'eglence', 'vs'].includes(p.d) ? p.d : 'menu' };
     if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(6, Math.max(1, p.n | 0)), x: p.x === 6 ? 6 : 4, o: p.o ? 1 : 0 });
-    const [, h, o] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id]);
+    const [, h, o] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id], ['ZADD', 'L:acik', Date.now(), id]);
     const r = await liste(h), O = Array.isArray(o) ? o : Object.entries(o || {}).flat();
     r.M = {}; // okunmamış mesaj sayıları
     for (let i = 0; i < O.length; i += 2) r.M[O[i]] = +O[i + 1];
     if (kodum) r.kodum = await kodAl(id);
     if (ADMIN.includes(id)) { const [n, g] = await db('MGET', 'b:no', 'b:g:' + id); r.B = Math.max(0, (+n || 0) - (+g || 0)); }
+    return r;
+  },
+  // Liderlik tablosu: ilk 100 kişi, toplam oyuncu, şu an oyunda olan sayısı ve isteyenin kendi sırası.
+  async sirala({ t, k }) {
+    const id = await kimlik(t);
+    if (!KATEGORI.includes(k)) throw hata(400, 'Böyle bir kategori yok.');
+    if (!tablo.tamam) { if (!await db('GET', 'L:tamam')) await eskileriEkle(); tablo.tamam = 1; }
+    let s = tablo[k];
+    if (!s || Date.now() - s.z > 12000) {
+      const [R, n, , a] = await toplu(['ZREVRANGE', 'L:' + k, 0, 99, 'WITHSCORES'], ['ZCARD', 'L:' + k], ['ZREMRANGEBYSCORE', 'L:acik', 0, Date.now() - 150000], ['ZCARD', 'L:acik']);
+      const L = [], F = R.flat(); for (let i = 0; i < F.length; i += 2) L.push({ id: String(F[i]), n: +F[i + 1] });
+      if (L.length) {
+        const [ad, q] = await toplu(['HMGET', 'L:ad', ...L.map(x => x.id)], ['MGET', ...L.map(x => 'q:' + x.id)]);
+        L.forEach((x, i) => { x.ad = ad[i] || x.id; const p = JSON.parse(q[i] || '{}'); x.s = p.s || 'bas'; x.r = p.r || 0; x.u = p.u || ''; });
+      }
+      s = tablo[k] = { L, n, a, z: Date.now() };
+    }
+    const r = { L: s.L.map(x => ({ ad: x.ad, n: x.n, s: x.s, r: x.r, u: x.u, b: x.id === id ? 1 : 0 })), n: s.n, a: s.a };
+    if (!r.L.some(x => x.b)) { const [i, n] = await toplu(['ZREVRANK', 'L:' + k, id], ['ZSCORE', 'L:' + k, id]); if (i != null) r.ben = { i: i + 1, n: +n }; }
     return r;
   },
   // Hata bildirimi: adminlerin mesaj kutusuna düşer, en fazla 300 tane tutulur.
