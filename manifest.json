@@ -1,0 +1,1 @@
+{"name": "Gece Gezisi", "short_name": "Gece Gezisi", "lang": "tr", "start_url": "/", "display": "fullscreen", "orientation": "landscape", "background_color": "#0b1030", "theme_color": "#0b1030", "icons": [{"src": "ikon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "ikon-512.png", "sizes": "512x512", "type": "image/png"}]}
