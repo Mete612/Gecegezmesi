@@ -35,7 +35,7 @@ new MutationObserver(L=>{for(const m of L)if(m.type=='characterData')yazi(m.targ
 // oyun kendi yazdığı metni okuyunca Türkçe aslını görsün (her karede yeniden yazmasın)
 {const t=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:t.enumerable,set:t.set,get(){const v=t.get.call(this),o=TERS.get(v);return o===undefined?v:o}})}
 return S})();
-</script><script>if(DIL.en)document.write('<script src="dil_en.js?v=4544246"><\/script>')</script>
+</script><script>if(DIL.en)document.write('<script src="dil_en.js?v=5f9d594"><\/script>')</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gece Gezisi</title>
@@ -144,7 +144,10 @@ body.yilb #menu{padding-top:44px}@media(max-height:800px){body.yilb #menu h1{mar
 /* lobi */
 #vsl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;max-width:500px;margin-bottom:14px}#vsl[hidden]{display:none}#vsl h4{margin:0;font:800 23px/1 "Barlow Condensed",sans-serif}#vsl h4 small{font:500 14px Barlow,sans-serif;color:#d9d6ee}.vst{display:grid;gap:6px;align-content:start}.vss{display:flex;gap:6px}.vss>button,.vss>span{flex:1;min-width:0;text-align:left;background:#ffffff1f;color:#fff;font:600 16px/1.2 Barlow,sans-serif;border-radius:6px;padding:8px 12px;min-height:42px;box-sizing:border-box;display:flex;align-items:center;overflow:hidden;white-space:pre}.vss.bos>button,.vss.bos>span{background:none;box-shadow:inset 0 0 0 2px #ffffff30;color:#d9d6ee}.vss>button:last-child:not(:first-child){flex:none;background:#ffffff14;font-size:14px;padding:6px 10px}.vst.m .vss:not(.bos)>:first-child{box-shadow:inset 4px 0 #4aa8ff}.vst.t .vss:not(.bos)>:first-child{box-shadow:inset 4px 0 #ff9a3d}
 .vsa{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vsa>span{width:62px;color:#d9d6ee;font-size:15px}.vsa button{min-height:36px;font-size:16px;padding:4px 12px;background:#ffffff1f;color:#fff}.vsa button[aria-pressed=true]{background:var(--lamba);color:#1d1204}.vsa button:disabled{opacity:1}.vsa button:disabled:not([aria-pressed=true]){opacity:.35}#menu .liste>[data-eg],#menu .liste>[data-vs]{grid-column:auto;padding-left:14px;padding-right:8px}
-</style><link rel="icon" type="image/svg+xml" href="logo.svg"><meta property="og:title" content="Gece Gezisi"><meta property="og:description" content="Arkadaşlarınla oynayabileceğin 3D zombi oyunu. Tıkla, tarayıcıda aç."><meta name="description" content="Tarayıcıda oynanan 3D zombi oyunu. Tek başına ya da 4 kişi online."></head><body><style>#hesap{background:linear-gradient(90deg,#080b20 0,#080b20f5 430px,#080b2099 640px,#080b2000 1000px);justify-content:safe center;z-index:50;padding:clamp(20px,4vw,56px)}body.giris #menu{visibility:hidden}.hesp{width:min(100%,380px);margin:auto 0}
+</style><link rel="icon" type="image/svg+xml" href="logo.svg"><meta property="og:title" content="Gece Gezisi"><meta property="og:description" content="Arkadaşlarınla oynayabileceğin 3D zombi oyunu. Tıkla, tarayıcıda aç."><meta name="description" content="Tarayıcıda oynanan 3D zombi oyunu. Tek başına ya da 4 kişi online."><link rel="preload" as="script" href="three.min.js?v=eb854986">
+<link rel="preload" as="script" href="modeller.js?v=6c80858a">
+<link rel="preload" as="script" href="peerjs.min.js?v=e2330588">
+</head><body><div id="ilky" style="position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:16px;background:#080b20;color:#fff;font:600 19px Barlow,system-ui,sans-serif"><img src="logo.svg" alt="Metedor Games" width="190"><span>Oyun yükleniyor…</span></div><style>#hesap{background:linear-gradient(90deg,#080b20 0,#080b20f5 430px,#080b2099 640px,#080b2000 1000px);justify-content:safe center;z-index:50;padding:clamp(20px,4vw,56px)}body.giris #menu{visibility:hidden}.hesp{width:min(100%,380px);margin:auto 0}
 .mdl{display:inline-flex;align-items:center;gap:12px;--md:#ffc36b}.md{height:1em;width:auto;display:block;flex:none}.mdd{fill:var(--md)}.mdy{font:800 1.06em/.8 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#fff}.mdl.buyuk{font-size:150px;margin:-14px 0 26px}.mdl.kose{position:fixed;right:26px;bottom:20px;font-size:84px;filter:drop-shadow(0 2px 6px #000a)}
 #hesh{font:800 38px/1.05 "Barlow Condensed",sans-serif!important;margin:0}#hesb{margin:8px 0 0;color:#d9d6ee}#hesap .alt{margin:26px 0 0;font-size:15px;color:#b9b5d4}@media(max-width:760px){#hesap{background:#080b20f0}.mdl.buyuk{font-size:120px;margin-bottom:20px}.mdl.kose{font-size:48px;right:14px;bottom:12px}}@media(max-height:760px){.mdl.buyuk{font-size:92px;margin:-8px 0 12px}#hesap form{gap:10px}#hesap .sek{margin:12px 0}#hesap .alt{margin-top:14px}}#hesap form{display:grid;gap:14px;width:100%}#hesap label{display:grid;gap:5px;font-weight:600}#hesap input{width:100%;box-sizing:border-box;user-select:text;-webkit-user-select:text}#hesap small{color:#d9d6ee;font-weight:400;font-size:14px;line-height:1.35}#hesd{min-height:1.5em;margin:0;font-weight:600;color:#ff9aa5}#hesap [hidden]{display:none}#hesap .sek{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:22px 0 18px;background:#ffffff14;border-radius:10px;padding:4px}#hesap .sek button{border-radius:7px;font-size:19px;min-height:44px;padding:6px}#hesap .sek button[aria-selected=true]{background:#fff;color:#12152e}#hesap .sek button:not([aria-selected=true]){background:none;color:var(--yazi)}#hesap input{border-radius:9px;min-height:50px}#hesok{border-radius:9px;min-height:54px;font-size:23px}#hesg{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-weight:600}#hesg button{font-size:16px;padding:6px 14px}
 #sosb{position:fixed;right:0;top:50%;z-index:7;writing-mode:vertical-rl;transform:translateY(-50%);padding:30px 17px;border-radius:14px 0 0 14px;font-size:31px;display:flex;align-items:center;gap:14px;box-shadow:0 0 26px #0009}#sosb svg{width:36px;height:36px}@media(max-width:700px){#sosb{padding:20px 10px;font-size:23px}#sosb svg{width:27px;height:27px}}#sosn{writing-mode:horizontal-tb;background:var(--acil);color:#fff;border-radius:15px;min-width:30px;padding:3px 8px;box-sizing:border-box;font-size:20px;text-align:center}#sosb[hidden],#sosn[hidden],#sos[hidden]{display:none}
@@ -314,9 +317,9 @@ html[lang=en] #szl li.al button::after{content:"Claimed"}
 <p id="ayn">Oyun kasıyorsa Düşük seç: gölgeler, çimenler ve uzak detaylar kapanır.</p><div class="row"><button id="ayk">Tamam</button></div></div>
 
 </template>
-<script src="three.min.js"></script>
-<script src="modeller.js"></script>
-<script src="peerjs.min.js"></script>
+<script src="three.min.js?v=eb854986"></script>
+<script src="modeller.js?v=6c80858a"></script>
+<script src="peerjs.min.js?v=e2330588"></script>
 <script>/* ================= HESAP: giriş, kayıt, ilerlemeyi sunucuda tutma ================= */
 (()=>{const D=document,W=window,el=i=>D.getElementById(i),sto=W.setTimeout.bind(W),LS=localStorage,AN=['gg-ilerleme','gg-eglence','gg-magaza','gg-profil','gg-sezon'],hash=location.hash;
 const js=(s,y)=>{try{return JSON.parse(s)||y}catch(e){return y}},koy0=Storage.prototype.setItem,koy=(k,s)=>koy0.call(LS,k,s);
@@ -438,14 +441,17 @@ const emYay=(m,atla)=>{const s=JSON.stringify(m);for(const u of uyeler)if(u.k>0&
 const oyunAG=()=>W.oyun&&W.oyun.ag;
 const kapat=kal=>{const p=peer,U=uyeler,h=A.host&&U.length;peer=null;hat=null;uyeler=[];if(h)U.forEach(u=>{try{u.c.send('{"t":"gitti"}')}catch(e){}});const b=()=>{U.forEach(u=>u.c.close());if(p)p.destroy()};h&&kal!='hemen'?sto(b,250):b();A.host=A.bagli=A.oyunda=false;if(!kal){A.misafir=false;A.k=0;A.liste=[];dvEkran('')}kuyruk=[];if(isci){isci.terminate();isci=null}clearTimeout(bekle);ciz()};
 const dvEkran=t=>{let e=el('dvr');if(!t){if(e)e.remove();return}if(!e){e=D.createElement('div');e.id='dvr';e.setAttribute('role','status');D.body.append(e)}e.textContent=t};
-const hataY=e=>{const t=e&&e.type;return t=='peer-unavailable'?'Bu kodla açık bir lobi yok. Kodu kontrol et, lobi açık mı bak.':t=='browser-incompatible'?'Bu tarayıcı online oyunu desteklemiyor. Chrome ya da Edge dene.':t=='network'||t=='server-error'||t=='socket-error'||t=='socket-closed'?'Sunucuya bağlanamadım. İnternetini kontrol et. Oyunu tarayıcıda dosya olarak açman lazım, Claude sayfasında online çalışmaz.':'Bağlantı kurulamadı. Bir daha dene.'};
-const yeniPeer=id=>{if(!W.Peer){durum('Online sadece indirdiğin HTML dosyasında çalışır, burada değil.',1);return null}const a=Object.assign({debug:0},W.PEERAYAR||{});return id?new W.Peer(id,a):new W.Peer(a)};
+const hataY=e=>{const t=e&&e.type;return t=='peer-unavailable'?'Bu kodla açık bir lobi yok. Kodu kontrol et, lobi açık mı bak.':t=='ag'?'Lobi bulundu ama internetleriniz birbirine bağlanamadı. Bir daha deneyin. Yine olmazsa biriniz telefondan internet açsın ya da aynı Wi-Fi’a bağlanın.':t=='browser-incompatible'?'Bu tarayıcı online oyunu desteklemiyor. Chrome ya da Edge dene.':t=='network'||t=='server-error'||t=='socket-error'||t=='socket-closed'?'Sunucuya bağlanamadım. İnternetini kontrol et. Oyunu tarayıcıda dosya olarak açman lazım, Claude sayfasında online çalışmaz.':'Bağlantı kurulamadı. Bir daha dene.'};
+// Bağlantı sunucuları: adres bulma (STUN) + iki ağ birbirini göremezse aktarma (TURN). Bizim aktarma sunucudan gelir, yoksa PeerJS'inki kalır.
+const TEMEL=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];let buz=TEMEL,buzT=0,buzP=null;
+const buzAl=()=>{if(buzP||Date.now()-buzT<36e5||!location.protocol.startsWith('http'))return buzP||Promise.resolve();buzP=fetch('/api/hesap',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"is":"buz"}'}).then(r=>r.json()).then(j=>{if(Array.isArray(j.ice)){buzT=Date.now();if(j.ice.length)buz=[TEMEL[0],...j.ice];if(peer&&!W.PEERAYAR)peer.options.config={iceServers:buz}}}).catch(()=>{}).then(()=>{buzP=null});return buzP};
+const yeniPeer=id=>{buzAl();if(!W.Peer){durum('Online sadece indirdiğin HTML dosyasında çalışır, burada değil.',1);return null}const a=Object.assign({debug:0,config:{iceServers:buz}},W.PEERAYAR||{});return id?new W.Peer(id,a):new W.Peer(a)};
 const kilit=v=>{mesgul=v;el('lobkur').disabled=el('lobkat').disabled=!!v};
 // ---- kuran
 const kur=(n=0,dv)=>{if(mesgul&&!n&&!dv)return;kapat(dv);kilit(1);durum(dv?'Lobi sana geçiyor…':'Lobi kuruluyor…');const r=new Uint32Array(5);crypto.getRandomValues(r);const kod=dv?dv.kod:[...r].map(x=>HARF[x%HARF.length]).join('');const p=peer=yeniPeer(ON+kod+(dv&&n>=5?'-'+dv.k:''));if(!p){kilit(0);return}
  bekle=sto(()=>{if(peer==p&&!A.host){if(dv){kopt(1);return}kapat();kilit(0);durum(hataY({type:'network'}),1)}},15000);
  p.on('open',()=>{if(peer!=p)return;clearTimeout(bekle);kilit(0);A.host=true;A.kod=kod;A.ad=adim();A.k=0;durum(dv?'Kurucu çıktı, lobi artık sende.':'Kodu arkadaşlarına at.');A.misafir=false;dvEkran('');yayLobi();if(dv)dv.ok();
-  if(!isci)try{isci=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'])));isci.onmessage=()=>{if(D.hidden&&A.host&&oyunAG())W.oyun.cevir(performance.now())}}catch(e){}});
+  if(!isci)try{isci=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'])));let vur=0;isci.onmessage=()=>{if(++vur%100==0&&peer&&A.host){try{if(peer.disconnected&&!peer.destroyed)peer.reconnect();else if(peer.socket)peer.socket.send({type:'HEARTBEAT'})}catch(e){}}if(D.hidden&&A.host&&oyunAG())W.oyun.cevir(performance.now())}}catch(e){}});
  p.on('connection',c=>{const u={c,k:-1,ad:'Oyuncu',hazir:false,son:Date.now()};
   c.on('data',s=>{u.son=Date.now();let m;try{m=JSON.parse(s)}catch(e){return}if(!m||typeof m!='object')return;
    if(m.t=='selam'){if(u.k>=0)return;const k=[1,2,3,4,5].slice(0,A.enc()-1).find(i=>!uyeler.some(x=>x.k==i));u.s=m.s>=0&&m.s<6?m.s|0:-1;if(!k){c.send(JSON.stringify({t:'dolu'}));sto(()=>c.close(),600);return}u.k=k;u.ad=String(m.ad||'Oyuncu').slice(0,14);u.gk0=MGZ.temiz(String(m.gk||'').slice(0,900),u.ad);uyeler.push(u);c.send(JSON.stringify({t:'hos',k}));yayLobi();const g=oyunAG();if(A.oyunda&&EGM.mod=='vs')c.send(JSON.stringify({t:'vsb',v:A.vs}));else if(A.oyunda){c.send(JSON.stringify({t:'sezon',n:SEZON.simdi}));if(g)g.duyur(u.ad+' lobiye katıldı')}durum(u.ad+' katıldı.');return}
@@ -455,21 +461,21 @@ const kur=(n=0,dv)=>{if(mesgul&&!n&&!dv)return;kapat(dv);kilit(1);durum(dv?'Lobi
  p.on('disconnected',()=>{if(peer==p&&!p.destroyed)sto(()=>{try{p.reconnect()}catch(e){}},2000)});
  p.on('error',e=>{if(peer!=p)return;if(e.type=='unavailable-id'&&n<(dv?8:4)){if(dv)sto(()=>{if(peer==p)kur(n+1,dv)},1200);else kur(n+1);return}if(!A.host){if(dv){kopt(1);return}kapat();kilit(0);durum(hataY(e),1)}})};
 // ---- katılan
-const katil=dv=>{if(mesgul&&!dv)return;const kod=dv?dv.kod:el('lobk').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(kod.length!=5){durum('Kod 5 harf ya da rakam olmalı.',1);el('lobk').focus();return}kapat(dv);kilit(1);durum(dv?'Kurucu çıktı, yeni lobiye geçiliyor…':'Lobiye bağlanıyor…');const p=peer=yeniPeer();if(!p){kilit(0);return}
- const boz=e=>{if(peer!=p)return;if(dv){kapat(1);dv.boz(e);return}kapat();kilit(0);durum(hataY(e),1)};bekle=sto(()=>{if(!A.bagli)boz({type:'zaman'})},dv?dv.sure:20000);
- p.on('open',()=>{const c=hat=p.connect(ON+kod+(dv&&dv.ek||''),{reliable:true});
+const katil=(dv,den=0)=>{if(mesgul&&!dv&&!den)return;const kod=dv?dv.kod:el('lobk').value.split('#').pop().toUpperCase().replace(/[^A-Z0-9]/g,'');if(kod.length!=5){durum('Kod 5 harf ya da rakam olmalı.',1);el('lobk').focus();return}kapat(dv);kilit(1);durum(dv?'Kurucu çıktı, yeni lobiye geçiliyor…':den?'Tekrar deneniyor…':'Lobiye bağlanıyor…');const p=peer=yeniPeer();if(!p){kilit(0);return}
+ const boz=e=>{if(peer!=p)return;if(dv){kapat(1);dv.boz(e);return}if(den<(e.type=='peer-unavailable'?1:2)){kapat();kilit(1);durum('Tekrar deneniyor…');bekle=sto(()=>katil(null,den+1),1200);return}kapat();kilit(0);durum(hataY(e),1)};let acildi=0;bekle=sto(()=>{if(!A.bagli)boz({type:acildi?'ag':'network'})},dv?dv.sure:16000);
+ let bagT=0;const bagla=()=>{if(peer!=p||bagT)return;bagT=1;const c=hat=p.connect(ON+kod+(dv&&dv.ek||''),{reliable:true});
   c.on('open',()=>c.send(JSON.stringify({t:'selam',ad:adim(),gk:MGZ.gk(),s:dv?A.vsS:-1})));
   c.on('data',s=>{sonAl=Date.now();const m=JSON.parse(s);
    if(m.t=='hos'){clearTimeout(bekle);kilit(0);A.bagli=true;A.k=m.k;A.kod=kod;if(!A.oyunda)durum('');dvEkran('');A.bol=-1;ciz()}
    else if(m.t=='gitti')devret(1);else if(m.t=='bol')A.bol=m.b|0;else if(m.t=='ch')A.chAl(m);else if(m.t=='em')A.emAl(m);
    else if(m.t=='dolu')boz2('Bu lobi dolu.');
    else if(m.t=='lobi'){A.liste=m.L;A.oyunda=m.o;EGM.mod=m.m;if(m.v)A.vs=m.v;ciz()}
-   else if(m.t=='vsb'){A.vs=m.v;EGM.mod='vs';A.oyunda=true;A.misafir=true;el('lobi').hidden=true;ciz();SEZON.gec(1,98)}
+   else if(m.t=='vsb'){A.vs=m.v;EGM.mod='vs';A.oyunda=true;A.misafir=true;el('lobi').hidden=true;MGZ.acik&&(MGZ.silah?ENV:MGZ).kapa();ciz();if(SEZON.simdi==1&&!SEZON.kirli&&W.oyun&&W.oyun.phase=='menu')W.oyun.basla(98);else SEZON.gec(1,98)}
    else if(m.t=='V'){if(W.oyun&&W.oyun.vs)W.oyun.vs.alM(m)}
    else if(m.t=='bekle'){A.oyunda=false;if(A.misafir){A.misafir=false;SEZON.gec(1,null,()=>ac())}ciz()}
    else if(m.t=='sezon'){A.oyunda=true;A.misafir=false;const gir=()=>{A.misafir=true;oyunAG().gir();el('lobi').hidden=true;ciz();A.yolla({t:'hazir',n:m.n,gk:MGZ.gk()})};if(SEZON.simdi!=m.n||SEZON.kirli)SEZON.gec(m.n,null,gir);else gir()}
    else if(A.misafir&&oyunAG())oyunAG().alMisafir(m)});
-  c.on('close',()=>{if(peer==p&&A.bagli)devret(0);else boz({type:'peer-unavailable'})});c.on('error',()=>{if(peer==p&&A.bagli)devret(0)})});
+  c.on('close',()=>{if(peer==p&&A.bagli)devret(0);else boz({type:'ag'})});c.on('error',()=>{if(peer==p&&A.bagli)devret(0)})};p.on('open',()=>{acildi=1;if(dv||W.PEERAYAR)bagla();else{(buzAl()).then(bagla);sto(bagla,1800)}});
  const boz2=t=>{if(dv){boz({});return}kapat();kilit(0);durum(t,1)};p.on('error',e=>{if(!A.bagli)boz(e)})};
 // ---- kurucu çıkınca: sıradaki oyuncu kurucu olur, diğerleri ona bağlanır, bulunulan bölüm ya da dalga baştan başlar
 const devret=kesin=>{const oy=A.misafir,g=W.oyun,L=A.liste.map(x=>x.k).filter(k=>k>0).sort((a,b)=>a-b),ben=A.k,kod=A.kod,bol=A.bol>=0?A.bol:SEZON.kay.son,son=g&&g.phase=='end',eg=oy&&g.eg&&g.eg.on?g.eg.ag():null,vs=oy&&g.vs&&g.vs.on?g.vs.devir():null;A.vsS=vs?vs.s:-1;if(!L.includes(ben))L.push(ben);
@@ -481,7 +487,7 @@ const devret=kesin=>{const oy=A.misafir,g=W.oyun,L=A.liste.map(x=>x.k).filter(k=
  sto(adimAt,kesin?(L[0]===ben?500:1500):600)};
 const kopt=()=>{const oy=A.misafir;kapat();kilit(0);durum('Lobi kapandı ya da bağlantı koptu.',1);if(oy)SEZON.gec(1,null,()=>ac());else ac()};
 W.setInterval(()=>{const t=Date.now();if(A.bagli){A.yolla({t:'n'});if(t-sonAl>(A.misafir?10000:25000)){devret(0);return}}if(A.host){const s=JSON.stringify({t:'bol',b:SEZON.kay.son});for(const u of uyeler)if(u.k>0&&u.c.open)u.c.send(s)}for(const u of[...uyeler]){if(t-u.son>40000){u.c.close();u.git()}else if(u.c.open&&!u.hazir)u.c.send('{"t":"n"}')}},2500);
-const ac=()=>{const n=el('name');if(n&&n.value)el('lobad').value=n.value;el('lobi').hidden=false;ciz()};A.ac=ac;
+const ac=()=>{buzAl();const n=el('name');if(n&&n.value)el('lobad').value=n.value;el('lobi').hidden=false;ciz()};A.ac=ac;
 A.basladi=()=>{if(!A.host)return;A.oyunda=true;if(EGM.mod=='vs'&&!(W.oyun.vs&&W.oyun.vs.on)){vsCik();EGM.mod='hikaye';for(const u of[...uyeler])if(u.k>3){u.c.send('{"t":"dolu"}');sto(()=>u.c.close(),500);u.git()}}if(EGM.mod=='vs'){uyeler.forEach(u=>{u.vsh=false;u.c.send(JSON.stringify({t:'vsb',v:A.vs}))});yayLobi();return}A.ad=(el('name').value.trim()||A.ad||'Oyuncu').slice(0,14);const g=oyunAG();if(g)g.insanAyarla();uyeler.forEach(u=>{if(!u.hazir)u.c.send(JSON.stringify({t:'sezon',n:SEZON.simdi}))});yayLobi()};
 A.gecis=n=>{kuyruk=[];const f=W.oyun&&W.oyun.phase,kal=A.kal;A.kal=false;if(A.host&&n===null&&A.oyunda&&!kal&&uyeler.length&&f!='end'&&f!='menu'){kapat();durum('Lobiden çıktın, arkadaşların oynamaya devam ediyor.');return}uyeler.forEach(u=>u.hazir=false);if(A.host&&n===null){A.oyunda=false;uyeler.forEach(u=>u.c.open&&u.c.send('{"t":"bekle"}'));yayLobi()}};
 el('lobkur').onclick=()=>kur();el('lobkat').onclick=()=>katil();el('lobmag').onclick=()=>MGZ.ac();el('lobenv').onclick=()=>ENV.ac();el('egan').addEventListener('click',()=>{A.kal=true},true);W.addEventListener('pagehide',()=>{if(A.host)kapat('hemen')},{kal:1});el('lobk').onkeydown=e=>{if(e.key=='Enter')katil()};
@@ -584,7 +590,7 @@ AG.vs={sec:'rast',m:'arena',hedef:5,zor:1,S:[null,null,null,null,null,null]};AG.
 AG.vsDuzen=()=>{const S=AG.vs.S;for(let i=0;i<6;i++){const x=S[i];if(x&&!x.b){const u=AG.liste.find(u=>u.k===x.k);if(!u)S[i]=null;else S[i]={k:u.k,ad:u.ad,gk:u.gk}}}
  for(const u of AG.liste){if(S.some(x=>x&&x.k===u.k))continue;const w=u.s;let i=w>=0&&w<6&&(!S[w]||S[w].b)?w:-1;if(i<0){const say=t=>S.slice(t*3,t*3+3).filter(x=>x&&!x.b).length,t=say(0)<=say(1)?0:1;for(const q of[t,1-t]){for(const bot of[0,1]){for(let j=q*3;j<q*3+3&&i<0;j++)if(bot?S[j]&&S[j].b:!S[j])i=j;if(i>=0)break}if(i>=0)break}}if(i>=0)S[i]={k:u.k,ad:u.ad,gk:u.gk}}};
 AG.vsGec=(k,i)=>{const S=AG.vs.S;if(AG.oyunda||!(i>=0&&i<6)||S[i])return;const j=S.findIndex(x=>x&&x.k===k);if(j<0)return;S[i]=S[j];S[j]=null;AG.yayLobi()};
-AG.vsHazir=()=>{const S=AG.vs.S;if(!S.slice(0,3).some(Boolean)||!S.slice(3).some(Boolean))return'İki takımda da en az bir kişi ya da bot olsun.';AG.vs.m=AG.vs.sec=='rast'?HAR[1+Math.random()*4|0][0]:AG.vs.sec;return''};
+AG.vsHazir=()=>{const S=AG.vs.S;for(const t of[0,3])if(!S.slice(t,t+3).some(Boolean))S[t]={b:t+1,ad:ADB[t]};/* boş takıma bot girer, maç beklemez */AG.vs.m=AG.vs.sec=='rast'?HAR[1+Math.random()*4|0][0]:AG.vs.sec;return''};
 const dg=(t,f,p)=>{const b=D.createElement('button');b.textContent=t;b.onclick=f;if(p!==undefined)b.setAttribute('aria-pressed',p);return b};
 AG.vsCiz=()=>{const v=EGM.mod=='vs'&&(AG.host||AG.bagli),o=el('vsl');o.hidden=!v;el('lobl').hidden=v;if(!v)return;const S=AG.vs.S,h=AG.host&&!AG.oyunda;o.textContent='';for(const t of[0,1]){const d=D.createElement('div'),b=D.createElement('h4'),k=D.createElement('small');d.className='vst '+(t?'t':'m');b.textContent=t?'Turuncu ':'Mavi ';k.textContent=t?'önce savunur':'önce saldırır';b.append(k);d.append(b);
   for(let i=t*3;i<t*3+3;i++){const x=S[i],r=D.createElement('div');r.className='vss'+(x?'':' bos');if(x){const s=D.createElement('span');s.textContent=x.ad;if(!x.b){AG.admEl(s,x.ad);if(x.k===AG.k)s.append(' (sen)')}r.append(s);if(x.b&&h)r.append(dg('Sil',()=>{S[i]=null;AG.yayLobi()}))}else if(AG.oyunda){const s=D.createElement('span');s.textContent='Boş';r.append(s)}else{r.append(dg('Buraya geç',()=>AG.host?AG.vsGec(0,i):AG.yolla({t:'slot',i})));if(h)r.append(dg('Bot',()=>{S[i]={b:i+1,ad:ADB[i]};AG.yayLobi()}))}d.append(r)}o.append(d)}
@@ -623,7 +629,7 @@ if(!(ay.yk>=1)){ay.yk=1;if(!ay.fps)ay.fps=60}const calm=matchMedia('(prefers-red
 let gl;
 try{gl=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:/"p":1/.test(localStorage.getItem('gg-ayar')||'')?'low-power':'high-performance'})}
 catch(e){$('load').textContent='Tarayıcında WebGL kapalı, oyun açılamıyor.';$('play').disabled=true;throw e}
-gl.outputEncoding=T.sRGBEncoding;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.42;
+gl.debug.checkShaderErrors=false;gl.outputEncoding=T.sRGBEncoding;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.42;
 gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
 let pr=Math.min(devicePixelRatio||1,1.5);
 const sc=new T.Scene();sc.fog=new T.FogExp2(0x10163c,.0085);
@@ -2164,7 +2170,7 @@ const S2={};if(!(ay.yk>=1)){ay.yk=1;if(!ay.fps)ay.fps=60}const calm=matchMedia('
 let gl;
 try{gl=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:/"p":1/.test(localStorage.getItem('gg-ayar')||'')?'low-power':'high-performance'})}
 catch(e){$('load').textContent='Tarayıcında WebGL kapalı, oyun açılamıyor.';$('play').disabled=true;throw e}
-gl.outputEncoding=T.sRGBEncoding;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.27;
+gl.debug.checkShaderErrors=false;gl.outputEncoding=T.sRGBEncoding;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.27;
 gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
 let pr=Math.min(devicePixelRatio||1,1.5);
 const sc=new T.Scene();sc.fog=new T.FogExp2(0x10163c,.0085);
@@ -3627,6 +3633,7 @@ oku();return{ac,simge,unvan:i=>{const u=bul(i);return ADU[i]||SZU[i]||(u?u[1]:''
 
 /* Mesaj kutusuna düşen güncellemeler. Yeni gelen EN ÜSTE, no bir artar. Hikâyeden spoiler yazma. */
 const GUNC=[
+{no:23,t:'31 Aralık',b:'Bağlantı ve açılış düzeltmeleri',m:["Lobiye girmek kolaylaştı: bağlantı olmazsa oyun kendisi tekrar deniyor, sorunun ne olduğunu açıkça yazıyor.", "VS modunda karşı takım boşsa artık bot giriyor, maç hemen başlıyor. Arkadaşların da maça daha hızlı giriyor.", "Oyun daha az dosya indiriyor. İkinci girişinden sonra çok daha çabuk açılacak."]},
 {no:22,t:'30 Aralık',b:'Kış Sezonu başladı',m:["Kış Sezonu bileti geldi, tamamen bedava. 30 seviye var: Yeti ve Buz Kralı kostümleri, buz kanadı, Kar fırtınası silah skini ve daha fazlası. 31 Ocak’a kadar sürüyor.", "Her gün üç yeni görev geliyor. Altın ve XP kazandırıyor, üst üste bitirdikçe ödül büyüyor. Herkese aynı görevler geliyor, arkadaşlarınla beraber yap.", "16 emote geldi: halay, zeybek, kolbastı, robot dansı, ters takla… Oyunda ve lobide X’e bas, çarktan seç. Mağazada altınla alınıyor, bazıları sadece bilette.", "Evcil hayvanlar geldi: köpek, kedi, kuş, civciv, mini robot. Penguen, kar tilkisi ve kutup ayısı bilette. Adını sen koyuyorsun, seni takip ediyor, arada altın buluyor."]},
 {no:21,t:'30 Aralık',b:'Yılbaşı ağacı kuruldu',m:["Ana menüye büyük bir yılbaşı ağacı geldi. İlk hediyeye kaç saat kaldığını üstünde görüyorsun.", "31 Aralık’ta altı hediye sırayla açılıyor. Saatler ağaçta, bulunduğun ülkenin saatine göre yazıyor.", "İçinde altın da var, sadece bu ağaçtan çıkan özel şeyler de. Açılanları 1 Ocak gecesine kadar alabilirsin."]},
 {no:20,t:'30 Aralık',b:'Karakterler yenilendi',m:['Herkes baştan çizildi: oyuncular, zombiler, polisler, askerler ve kasabalılar artık köşeli ve şaşkın bakışlı.','Hareketler gevşedi. Koşarken kollar savruluyor, dönünce ve durunca gövde sallanıyor, düşen daha komik düşüyor.','Kostümler, şapkalar ve seçtiğin gözler yeni karaktere uyuyor.']},
@@ -3776,7 +3783,7 @@ el('emob').onclick=()=>cAc();
 oku();W.setInterval(bak,1000);
 return{ac,kapa,acik,olay,xp,oku,sev,gorev,gun,al,O,get d(){return d},cAc,petAltin(){if(!HES.ad)return 0;const g=gun();if(!d.pa||d.pa[0]!=g)d.pa=[g,0];if(d.pa[1]>=30)return 0;const n=2+Math.floor(Math.random()*3);d.pa[1]+=n;MGZ.kazan(n,1);kay();const k=MGZ.d().k.pet,x=MGZ.T.pet[1].find(x=>x[0]==k);PRF.bildir((MGZ.d().pa[k]||x&&x[1]||'Hayvanın')+' bir şey buldu',n+' altın',PRF.simge({s:'g1000',r:3},52));return n}}})();
 /* ================= MESAJ KUTUSU, ALTIN ve HATA BİLDİRME ================= */
-const KUTU=window.KUTU=(()=>{const D=document,W=window,el=i=>D.getElementById(i),SURUM='470664b';let B=null,oncB=null,sek='gun',yeni=false,H=null;
+const KUTU=window.KUTU=(()=>{const D=document,W=window,el=i=>D.getElementById(i),SURUM='9f34a7a';let B=null,oncB=null,sek='gun',yeni=false,H=null;
 const yap=(t,s,x)=>{const n=D.createElement(t);if(s)n.className=s;if(x!==undefined)n.textContent=x;return n};
 const okunan=()=>{const n=PRF.ben().mk;return n===undefined?GUNC[0].no-1:n},say=()=>GUNC.filter(g=>g.no>okunan()).length;
 const rozet=()=>{const n=HES.ad?say()+(B||0):0,r=el('kutn');if(r){r.hidden=!n;r.textContent=n;el('kutb').setAttribute('aria-label',n?'Mesaj kutusu, '+n+' yeni':'Mesaj kutusu')}const a=el('kuta');if(a)a.lastChild.textContent=MGZ.yazi().replace('Altın ','');const y=el('kuty');if(y)y.hidden=!yeni};
@@ -3798,5 +3805,5 @@ W.setInterval(bak,180000);D.addEventListener('visibilitychange',bak,{kal:1});W.s
 return{ac,bildir,hata(n){if(n===undefined){B=null;return}if(oncB!==null&&n>oncB)PRF.bildir('Hata bildirildi',n+' yeni bildirim',PRF.simge({s:'fener',r:4},52));oncB=B=n;rozet()},
  menu(){const m=el('menu');if(!m||el('kutu'))return;const k=yap('div');k.id='kutu';const y=yap('button','','Yeni sürüm geldi, yenile'),a=yap('span'),b=yap('button','iki');y.id='kuty';y.hidden=true;y.onclick=()=>location.reload();a.id='kuta';a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c98512"/><circle cx="12" cy="11" r="10" fill="#ffc93a"/><path d="M12 5l1.8 4 4.2.4-3.2 2.8 1 4.200L12 14.2 8.2 16.400l1-4.200L6 9.400l4.2-.4z" fill="#c98512"/></svg>';a.append(yap('b','','0'));a.title='Altının';b.id='kutb';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b id="kutn" hidden></b>';b.onclick=ac;k.append(y,a,b);m.append(k);
   const h=yap('button','iki','Hata bildir');h.id='kuth';h.onclick=bildir;const lb=yap('button','iki','Liderlik tablosu');lb.id='lidb';lb.onclick=()=>LID.ac();m.querySelector('.liste').append(lb,h);rozet()}}})();
-SEZON.kur(1);
+try{SEZON.kur(1)}finally{document.getElementById('ilky').remove()}
 </script></body></html>

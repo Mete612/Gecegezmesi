@@ -116,8 +116,23 @@ const kodAl = async id => {
   throw new Error('kod uretilemedi');
 };
 
+const BUZ = { t: 0, d: [] };
 const isler = {
   // Yılbaşı ağacı saati buradan okur; bilgisayarın saatini ileri almak hediye açmaz.
+  // Aktarma sunucusu bilgisi (Cloudflare TURN). Anahtarlar Vercel ayarlarında durur; yoksa boş döner ve oyun yedek sunucuyu kullanır.
+  async buz(_, ip) {
+    const id = process.env.TURN_KEY_ID, tok = process.env.TURN_KEY_API_TOKEN;
+    if (!id || !tok) return { ice: [] };
+    if (Date.now() - BUZ.t > 36e5) {
+      await sinir('sn:buz:' + ip, 60, 3600);
+      const r = await fetch('https://rtc.live.cloudflare.com/v1/turn/keys/' + encodeURIComponent(id) + '/credentials/generate-ice-servers', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{"ttl":28800}' });
+      if (!r.ok) { console.error('turn', r.status); return { ice: [] }; }
+      const j = await r.json();
+      BUZ.d = [].concat(j.iceServers || []).map(s => ({ ...s, urls: [].concat(s.urls).filter(u => !/:53(\?|$)/.test(u)) })).filter(s => s.username);
+      BUZ.t = Date.now();
+    }
+    return { ice: BUZ.d };
+  },
   async saat() { return { z: Date.now() }; },
   async kayit({ ad, sifre, d }, ip) {
     ad = String(ad || '').normalize('NFC').trim();
