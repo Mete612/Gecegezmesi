@@ -1,7 +1,16 @@
 {
  "headers": [
   {
-   "source": "/(three.min.js|modeller.js|peerjs.min.js|dil_en.js)",
+   "source": "/(three.min.js|modeller.js|insan.js|peerjs.min.js|dil_en.js)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/(insan|doku|esya)/(.*)",
    "headers": [
     {
      "key": "Cache-Control",
