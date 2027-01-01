@@ -35,7 +35,7 @@ new MutationObserver(L=>{for(const m of L)if(m.type=='characterData')yazi(m.targ
 // oyun kendi yazdığı metni okuyunca Türkçe aslını görsün (her karede yeniden yazmasın)
 {const t=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:t.enumerable,set:t.set,get(){const v=t.get.call(this),o=TERS.get(v);return o===undefined?v:o}})}
 return S})();
-</script><script>if(DIL.en)document.write('<script src="dil_en.js?v=ad6c38b"><\/script>')</script>
+</script><script>if(DIL.en)document.write('<script src="dil_en.js?v=d19e119"><\/script>')</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gece Gezisi</title>
@@ -1209,7 +1209,7 @@ const gevsek=c=>{let g=c._gv;if(!g)g=c._gv={x:0,z:0,vx:0,vz:0,ey:0,bas:0,t:time,
 // silahsızken kollar: yürürken bol salınır, koşarken havada savrulur
 const gevKol=(c,o,d,hip,h,lean,k,A,w,sp)=>{const r=clamp((sp-3.3)/1.6,0,1)*(1-k),t=c.ph*2+d*1.3+c.ph0,y0=-.06+A*.30+k*.12+Math.abs(w)*A*.10,z0=lean-w*A*1.05+A*.12+k*.18,x0=.29-k*.05+A*.08;W2(c,o,d*lerp(x0,.40+Math.sin(t)*.10,r),hip+lerp(y0,.52+Math.cos(t*1.0+d)*.20,r)*h,lerp(z0,lean+.02-w*.28+Math.sin(t+1.1)*.10,r))};
 const savrul=(c,P,g)=>{const vs=typeof VS!='undefined'&&c.zone=='vs'?.45:1,f=c==me&&fp()?0:vs,x=g.x*f,z=g.z*f;if(!f)return;const it=(i,k)=>{P[i].x+=x*k;P[i].z+=z*k};it(CH,.35);it(NK,.6);it(HE,1);it(NO,1);it(SL,.4);it(SR,.4);if(!c.gun||c.z){it(EL,.8);it(ER,.8);it(HL_,1.5);it(HR,1.5);it(PL,1.6);it(PR,1.6)}};
-const pose=(c,P)=>{const LO=gevsek(c);const h=c.h,k=c.cr,sp=c.sp,A=clamp(sp*.145,0,.60),s=Math.sin(c.ph),z=c.z,lean=(z?.12:0)+k*.28+sp*.018,hip=(.9-.33*k-Math.abs(Math.cos(c.ph))*A*.15)*h,br=Math.sin(time*2+c.ph0)*.008;
+const pose=(c,P)=>{const LO=gevsek(c);const h=c.h,k=c.cr,sp=c.sp,A=clamp(sp*.145,0,.60),s=Math.sin(c.ph),z=c.z,lean=(z?.12:0)+k*(c==me&&fp()?-.16:.28)+sp*.018,hip=(.9-.33*k-Math.abs(Math.cos(c.ph))*A*.15)*h,br=Math.sin(time*2+c.ph0)*.008;
  W2(c,P[PE],z?s*.05:0,hip,-k*.12);{const g=s*A*.16;W2(c,P[CH],z?s*.09:g,hip+(.47-k*.1)*h+br,lean);W2(c,P[HE],z?.05+s*.09:g*.35+LO.ey,hip+(.72-k*.12)*h+br-Math.abs(LO.ey)*.12,lean*1.3+.02+LO.bas)}
  if(c.gun&&!z&&!(c.reach>0))tutus(c,hip,lean);
  for(const[S,E,H,Q,N,F,d]of[[SL,EL,HL_,QL,KL,FL,-1],[SR,ER,HR,QR,KR,FR,1]]){const w=s*d;
@@ -2789,7 +2789,7 @@ const gevsek=c=>{let g=c._gv;if(!g)g=c._gv={x:0,z:0,vx:0,vz:0,ey:0,bas:0,t:time,
 // silahsızken kollar: yürürken bol salınır, koşarken havada savrulur
 const gevKol=(c,o,d,hip,h,lean,k,A,w,sp)=>{const r=clamp((sp-3.3)/1.6,0,1)*(1-k),t=c.ph*2+d*1.3+c.ph0,y0=-.06+A*.30+k*.12+Math.abs(w)*A*.10,z0=lean-w*A*1.05+A*.12+k*.18,x0=.29-k*.05+A*.08;W2(c,o,d*lerp(x0,.40+Math.sin(t)*.10,r),hip+lerp(y0,.52+Math.cos(t*1.0+d)*.20,r)*h,lerp(z0,lean+.02-w*.28+Math.sin(t+1.1)*.10,r))};
 const savrul=(c,P,g)=>{const vs=typeof VS!='undefined'&&c.zone=='vs'?.45:1,f=c==me&&fp()?0:vs,x=g.x*f,z=g.z*f;if(!f)return;const it=(i,k)=>{P[i].x+=x*k;P[i].z+=z*k};it(CH,.35);it(NK,.6);it(HE,1);it(NO,1);it(SL,.4);it(SR,.4);if(!c.gun||c.z){it(EL,.8);it(ER,.8);it(HL_,1.5);it(HR,1.5);it(PL,1.6);it(PR,1.6)}};
-const pose=(c,P)=>{const LO=gevsek(c);const h=c.h,k=c.cr,sp=c.sp,A=clamp(sp*.145,0,.60),s=Math.sin(c.ph),z=c.z&&!c.akil,lean=(z?.12:0)+k*.28+sp*.018,hip=(.9-.33*k-Math.abs(Math.cos(c.ph))*A*.15)*h,br=Math.sin(time*2+c.ph0)*.008;
+const pose=(c,P)=>{const LO=gevsek(c);const h=c.h,k=c.cr,sp=c.sp,A=clamp(sp*.145,0,.60),s=Math.sin(c.ph),z=c.z&&!c.akil,lean=(z?.12:0)+k*(c==me&&fp()?-.16:.28)+sp*.018,hip=(.9-.33*k-Math.abs(Math.cos(c.ph))*A*.15)*h,br=Math.sin(time*2+c.ph0)*.008;
  W2(c,P[PE],z?s*.05:0,hip,-k*.12);{const g=s*A*.16;W2(c,P[CH],z?s*.09:g,hip+(.47-k*.1)*h+br,lean);W2(c,P[HE],z?.05+s*.09:g*.35+LO.ey,hip+(.72-k*.12)*h+br-Math.abs(LO.ey)*.12,lean*1.3+.02+LO.bas)}
  if(c.gun&&!z&&!(c.reach>0))tutus(c,hip,lean);
  for(const[S,E,H,Q,N,F,d]of[[SL,EL,HL_,QL,KL,FL,-1],[SR,ER,HR,QR,KR,FR,1]]){const w=s*d;
@@ -3857,6 +3857,7 @@ oku();return{ac,simge,unvan:i=>{const u=bul(i);return ADU[i]||SZU[i]||(u?u[1]:''
 
 /* Mesaj kutusuna düşen güncellemeler. Yeni gelen EN ÜSTE, no bir artar. Hikâyeden spoiler yazma. */
 const GUNC=[
+{no:29,t:'1 Ocak',b:'Eğilme düzeltmesi',m:["Birinci şahısta eğilince artık kendi gövden ekranı kapatmıyor, önünü rahat görüyorsun."]},
 {no:28,t:'1 Ocak',b:'Nişan antrenmanı',m:["Nişan antrenmanı geldi, ana menüde. Dört çalışma var: Üç hedef, Ani hedef, Takip ve Robot avı.", "Kolay, orta ve zor seviye, 30 ya da 60 saniye. Sonunda isabetini, tepki süreni ve rekorunu görürsün.", "Oyundaki fare hızınla aynı hızı kullanır, yani burada alıştığın nişan oyunda da işe yarar. Telefonda da çalışır.", "Çok hafif: antrenmandayken şehir ve zombiler çalışmaz, oyun da yavaşlamaz."]},
 {no:27,t:'1 Ocak',b:'Bildirimler',m:["Bildirdiğin hata çözülünce artık haberin oluyor. Oyunu açınca yukarıdan bildirim geliyor.", "Mesaj kutusuna Bildirimler bölümü geldi. Çözülen hataların, yazdığın mesajla birlikte orada duruyor."]},
 {no:26,t:'1 Ocak',b:'Telefon ve lokanta düzeltmesi',m:["5 Yıl Sonra’nın lokanta bölümünde telefonda cevap seçilemiyordu ve oyun orada kalıyordu. Düzeldi, artık cevaba dokununca seçiliyor.", "Aynı sahnede masaya takılıp kaçamayan müşteriler artık yolunu buluyor. Gitmen gereken yeri de parlayan bir ışık gösteriyor.", "Telefonda tam ekran: ekrana dokununca kendisi açılıyor. iPhone buna izin vermediği için oyun sana ana ekrana eklemeyi adım adım gösteriyor.", "Oyun telefonda daha hafif. Sisin arkasında kalan ve görünmeyen şeyler artık çizilmiyor, bilgisayarda da işe yarar.", "Giriş ekranı yan tutulan telefona sığıyor."]},
@@ -4012,7 +4013,7 @@ el('emob').onclick=()=>cAc();
 oku();W.setInterval(bak,1000);
 return{ac,kapa,acik,olay,xp,oku,sev,gorev,gun,al,O,get d(){return d},cAc,petAltin(){if(!HES.ad)return 0;const g=gun();if(!d.pa||d.pa[0]!=g)d.pa=[g,0];if(d.pa[1]>=30)return 0;const n=2+Math.floor(Math.random()*3);d.pa[1]+=n;MGZ.kazan(n,1);kay();const k=MGZ.d().k.pet,x=MGZ.T.pet[1].find(x=>x[0]==k);PRF.bildir((MGZ.d().pa[k]||x&&x[1]||'Hayvanın')+' bir şey buldu',n+' altın',PRF.simge({s:'g1000',r:3},52));return n}}})();
 /* ================= MESAJ KUTUSU, ALTIN ve HATA BİLDİRME ================= */
-const KUTU=window.KUTU=(()=>{const D=document,W=window,el=i=>D.getElementById(i),SURUM='2388e38';let B=null,oncB=null,sek='gun',yeni=false,H=null,C=0,N=null,Ny=0,Nk='';
+const KUTU=window.KUTU=(()=>{const D=document,W=window,el=i=>D.getElementById(i),SURUM='97d681b';let B=null,oncB=null,sek='gun',yeni=false,H=null,C=0,N=null,Ny=0,Nk='';
 const yap=(t,s,x)=>{const n=D.createElement(t);if(s)n.className=s;if(x!==undefined)n.textContent=x;return n};
 const okunan=()=>{const n=PRF.ben().mk;return n===undefined?GUNC[0].no-1:n},say=()=>GUNC.filter(g=>g.no>okunan()).length;
 const rozet=()=>{const n=HES.ad?say()+(B||0)+C:0,r=el('kutn');if(r){r.hidden=!n;r.textContent=n;el('kutb').setAttribute('aria-label',n?'Mesaj kutusu, '+n+' yeni':'Mesaj kutusu')}const a=el('kuta');if(a)a.lastChild.textContent=MGZ.yazi().replace('Altın ','');const y=el('kuty');if(y)y.hidden=!yeni};
