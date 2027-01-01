@@ -107,16 +107,18 @@ const DOKU=window.DOKU=(()=>{const T=window.THREE,N=24,V_='?v=4fd609ba',kucuk=((
 const ORT=[[.4902,.4902,.4902],[.4147,.3731,.3577],[.1544,.0968,.0797],[.2589,.1886,.13],[.3343,.3089,.2574],[.1201,.0717,.0408],[.2713,.2411,.1632],[.0883,.0642,.0449],[.188,.1584,.0917],[.2356,.1456,.0812],[.1386,.0869,.0505],[.2067,.171,.156],[.1085,.1051,.0959],[.2934,.2676,.2412],[.3794,.3015,.2061],[.6396,.5052,.3633],[.2953,.1769,.0515],[.2391,.2201,.0747],[.107,.1053,.0927],[.2768,.2687,.2435],[.1267,.1029,.0599],[.0983,.0966,.0808],[.1033,.0761,.036],[.243,.2266,.2144]],
  OZ=[0,.1,.72,.68,.12,.4,.3,.2,.75,.45,.65,.6,.55,.2,.7,.5,.5,.55,.3,.75,.65,.3,.6,.3],OL=[.5,.4,.62,.6,.55,.5,.33,.5,.5,.33,.8,.6,.5,1.6,.4,.33,.30,.33,.28,.42,.7,.6,.3,.3];
 const bos=(r)=>{const t=new T.DataTexture2DArray(new Uint8Array(4*N).map((_,i)=>i%4==3?255:r?[128,128,210][i%4]:Math.round(Math.pow(ORT[i>>2][i%4],1/2.2)*255)),1,1,N);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.needsUpdate=true;return t};
-const U={dkA:{value:bos(0)},dkN:{value:bos(1)},dkO:{value:ORT.map((a,i)=>new T.Vector4(a[0],a[1],a[2],OZ[i]))},dkS:{value:OL},dkV:{value:1}};
+const U={dkA:{value:bos(0)},dkN:{value:bos(1)},dkO:{value:ORT.map((a,i)=>new T.Vector4(a[0],a[1],a[2],OZ[i]))},dkS:{value:OL},dkV:{value:1},dkKar:{value:0},dkKc:{value:1}};
 const yuk=(u,k)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=B*4;c.height=B*6;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,c.width,c.height);const D=new Uint8Array(B*B*4*N);let n=0;const ad=()=>{for(let j=0;j<4&&n<N;j++,n++)D.set(g.getImageData(n%4*B,(n/4|0)*B,B,B).data,n*B*B*4);if(n<N)return setTimeout(ad,12);const t=new T.DataTexture2DArray(D,B,B,N);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=k=='dkA'&&!kucuk?4:1;t.unpackAlignment=4;t.needsUpdate=true;const e=U[k].value;U[k].value=t;setTimeout(()=>e.dispose(),500)};ad()};i.src='doku/'+u+V_};
 yuk('renk.webp','dkA');yuk('kabart.webp','dkN');
 // gölgelendirici parçası
-const G=`uniform highp sampler2DArray dkA,dkN;uniform vec4 dkO[${N}];uniform float dkS[${N}];uniform float dkV;uniform mat3 normalMatrix;float dkG=0.;vec3 dkM=vec3(0.,0.,1.),dkX,dkY;
+const G=`uniform highp sampler2DArray dkA,dkN;uniform vec4 dkO[${N}];uniform float dkS[${N}];uniform float dkV,dkKar,dkKc;uniform mat3 normalMatrix;float dkG=0.;vec3 dkM=vec3(0.,0.,1.),dkX,dkY;
 vec3 dok(float k,vec3 P,vec3 n,vec3 vc,float gc){int L=int(k+.5);if(abs(n.y)>.985){dkX=vec3(1.,0.,0.);dkY=vec3(0.,0.,-1.);}else{dkX=normalize(vec3(n.z,0.,-n.x));dkY=cross(n,dkX);}
 float s=dkS[L];vec3 a=dFdx(P)*s,b=dFdy(P)*s;vec2 u=vec2(dot(P,dkX),dot(P,dkY))*s,ux=vec2(dot(a,dkX),dot(a,dkY)),uy=vec2(dot(b,dkX),dot(b,dkY));
 vec3 t=textureGrad(dkA,vec3(u,k),ux,uy).rgb;t*=t*(.78+.22*t);vec4 o=dkO[L];float lv=dot(vc,vec3(.3,.6,.1)),lo=dot(o.rgb,vec3(.3,.6,.1));
 if(dkV>.5){vec3 m=textureGrad(dkN,vec3(u,k),ux,uy).xyz;dkM=vec3((m.xy*2.-1.)*gc,1.);dkG=m.z;}
-return mix(vc*mix(vec3(1.),t/o.rgb,.85),t*clamp(lv/lo,.30,1.7),o.w);}
+vec3 r=mix(vc*mix(vec3(1.),t/o.rgb,.85),t*clamp(lv/lo,.30,1.7),o.w);
+if(dkKar>.01&&n.y>.45&&(L==3||L==9||L==10||L==12||L==14||L==21||(L>=16&&L<=20)||L==23)){float q=texture(dkN,vec3(u*.31+.17,16.)).z*.6+dkG*.4,yl=(L==18||L==23)?.80:1.;float w=smoothstep(.45,.80,n.y)*smoothstep(0.,.32,dkKar*1.25*yl-q*.62);r=mix(r,vec3(.45,.50,.60)*dkKc*(.86+.22*q),w*.94);dkM.xy*=1.-.75*w;dkG=mix(dkG,.72,w);}
+return r;}
 `,NR=`#include <normal_fragment_maps>
 if(dkG>0.)normal=normalize(normal*dkM.z+normalize(normalMatrix*dkX)*dkM.x+normalize(normalMatrix*dkY)*dkM.y);`,RG=`#include <roughnessmap_fragment>
 if(dkG>0.)roughnessFactor=clamp(roughnessFactor*(.45+.72*dkG),.06,1.);`;
