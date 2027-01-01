@@ -6,7 +6,7 @@ const IMODEL=window.IMODEL=(()=>{const T=window.THREE,KS=28,TX=KS*3+6,YOL='insan
 const NB=(f)=>new T.DataTexture(f,TX,96,T.RGBAFormat,T.FloatType);
 /* ---- yükleme: aynı anda en çok 3 dosya ---- */
 const sur=()=>{while(calisan<3&&kuyruk.length){const f=kuyruk.shift();calisan++;f().catch(()=>{}).then(()=>{calisan--;sur()})}};
-const V_='?v=48ace05e';
+const V_='?v=4fd609ba';
 const resim=(u,srgb,hazir)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let g=i;if(KUC){g=document.createElement('canvas');g.width=i.width>>1;g.height=i.height>>1;g.getContext('2d').drawImage(i,0,0,g.width,g.height)}const t=new T.Texture(g);t.encoding=srgb?T.sRGBEncoding:T.LinearEncoding;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=srgb?4:1;t.needsUpdate=true;ok(t)};i.onerror=no;i.src=YOL+u+V_});
 const coz=(b)=>{const n=new DataView(b).getUint32(0,true),m=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o0=4+n;m.geo=m.lod.map(l=>{let o=o0+l.o;const N=l.n,q=new Uint16Array(b.slice(o,o+N*8));o+=N*8;const nr=new Int8Array(b.slice(o,o+N*4));o+=N*4;const uv=new Uint16Array(b.slice(o,o+N*4));o+=N*4;const ki=new Uint8Array(b.slice(o,o+N*4));o+=N*4;const ka=new Uint8Array(b.slice(o,o+N*4));o+=N*4;const ix=new Uint16Array(b.slice(o,o+l.i*2));
   const p=new Float32Array(N*4);for(let i=0;i<N;i++){for(let j=0;j<3;j++)p[i*4+j]=l.mn[j]+q[i*4+j]/65535*(l.mx[j]-l.mn[j]);p[i*4+3]=q[i*4+3]}
@@ -40,6 +40,7 @@ if(v4.z>0.){vec3 g3=texture2D(kG,vUv*5.3+v4.y*2.3).rgb;float s=g2.g*.72+g3.g*.34
 diffuseColor.rgb*=q;`).replace('#include <alphatest_fragment>','').replace('#include <roughnessmap_fragment>','float roughnessFactor=roughness;').replace('#include <normal_fragment_maps>',`#ifdef USE_NORMALMAP
 vec3 mN=texture2D(normalMap,vUv).xyz;roughnessFactor=kW>1.5?.9:mix(.95,.42,clamp(mN.z*1.15,0.,1.));mN.xy=(mN.xy*2.-1.)*normalScale;mN.z=sqrt(max(0.,1.-dot(mN.xy,mN.xy)));if(!(kW>1.5))normal=perturbNormal2Arb(-vViewPosition,normal,mN,faceDirection);
 #endif
+if(kW>.5&&kW<1.5){vec3 vY=normalize(vViewPosition);float nv=dot(normal,vY);if(nv<0.)normal=-normal;normal=normalize(normal+vY*.35);roughnessFactor=max(roughnessFactor,.78);}
 roughnessFactor=mix(roughnessFactor,.28,kIs);`)};m.customProgramCacheKey=()=>'insan'+(m.normalMap?1:0);return m};
 const golge=(gi)=>{const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});m.onBeforeCompile=s=>{s.uniforms.kT=gi.kT;s.vertexShader=VB+s.vertexShader.replace('#include <begin_vertex>',VS+'vec3 transformed=(kM*vec4(pos.xyz,1.)).xyz;if(pos.w>1.5?texelFetch(kT,ivec2('+(KS*3+5)+',kY),0).a<.5:pos.w>.5&&kP.w>.5)transformed=vec3(0.,-999.,0.);')};m.customProgramCacheKey=()=>'insang';return m};
 /* ================= sahneye bağlı çizici ================= */
@@ -85,7 +86,7 @@ const kur=(sc,o={})=>{const F=new Float32Array(TX*96*4),tex=NB(F),gi={kT:{value:
    if(sl){Q4.copy(sl.q).multiply(R['hq'+s]);
     // bilek dönüşünün yarısı ön kola biner
     Q5.copy(Q3).invert().premultiply(Q4);const w=Q5.x*d.x+Q5.y*d.y+Q5.z*d.z;let t=2*Math.atan2(w,Q5.w);if(t>Math.PI)t-=2*Math.PI;if(t<-Math.PI)t+=2*Math.PI;QT.setFromAxisAngle(d,Math.max(-1.3,Math.min(1.3,t*.55)));Q3.premultiply(QT)}
-   else{c.subVectors(P[K.P],P[K.H]).normalize();if(c.lengthSq()<.5)c.copy(d);const o=c.dot(d);if(o<.5)c.addScaledVector(d,.5-o).normalize();cevir(Q4,Q3,R['e'+s],c)}
+   else{c.subVectors(P[K.P],P[K.H]).normalize();if(c.lengthSq()<.5)c.copy(d);const o=c.dot(d);if(o<.5)c.addScaledVector(d,.5-o).normalize();const av=N.avuc&&N.avuc[s];if(av){Z.copy(av).addScaledVector(c,-av.dot(c)).normalize();X.crossVectors(c,Z);taban(Q4,X,c,Z);Q4.multiply(R['hq'+s]);Q5.copy(Q3).invert().premultiply(Q4);const w=Q5.x*d.x+Q5.y*d.y+Q5.z*d.z;let t=2*Math.atan2(w,Q5.w);if(t>Math.PI)t-=2*Math.PI;if(t<-Math.PI)t+=2*Math.PI;QT.setFromAxisAngle(d,Math.max(-1.3,Math.min(1.3,t*.55)));Q3.premultiply(QT)}else cevir(Q4,Q3,R['e'+s],c)}
    yaz(i0,B+2,Q3,S,J['el'+s],el);yaz(i0,B+3,Q4,S,J['ha'+s],tg);
    const kv=sl?sl.k:N.pence?[.55,.75,.1]:N.yumruk?[1.25,1.5,.7]:[.30,.42,.15],yn=sg?-1:1;ote(p5,tg,Q4,S,J['ha'+s],J['f1'+s]);Q1.setFromAxisAngle(R['kx'+s],kv[0]*yn*KV);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+4,Q5,S,J['f1'+s],p5);ote(a,p5,Q5,S,J['f1'+s],J['f2'+s]);Q1.setFromAxisAngle(R['kx'+s],(kv[0]+kv[1])*yn*KV);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+5,Q5,S,J['f2'+s],a);
    ote(p5,tg,Q4,S,J['ha'+s],J['th'+s]);Q1.setFromAxisAngle(R['tx'+s],kv[2]);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+6,Q5,S,J['th'+s],p5)}
@@ -102,7 +103,7 @@ return{kur,yukle,YUK}})();
 /* ================= GERÇEK DOKULAR =================
    Poly Haven ve ambientCG fotoğraf dokuları (CC0). 24 doku tek bir dizi dokuda durur: bina, zemin, kaya, yol hep aynı dokuyu kullanır,
    ekran kartı doku değiştirmez. Kaplama yüzeyin yönüne göre gölgelendiricide hesaplanır, modelde UV gerekmez. */
-const DOKU=window.DOKU=(()=>{const T=window.THREE,N=24,V_='?v=48ace05e',kucuk=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})(),B=kucuk?256:512;
+const DOKU=window.DOKU=(()=>{const T=window.THREE,N=24,V_='?v=4fd609ba',kucuk=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})(),B=kucuk?256:512;
 const ORT=[[.4902,.4902,.4902],[.4147,.3731,.3577],[.1544,.0968,.0797],[.2589,.1886,.13],[.3343,.3089,.2574],[.1201,.0717,.0408],[.2713,.2411,.1632],[.0883,.0642,.0449],[.188,.1584,.0917],[.2356,.1456,.0812],[.1386,.0869,.0505],[.2067,.171,.156],[.1085,.1051,.0959],[.2934,.2676,.2412],[.3794,.3015,.2061],[.6396,.5052,.3633],[.2953,.1769,.0515],[.2391,.2201,.0747],[.107,.1053,.0927],[.2768,.2687,.2435],[.1267,.1029,.0599],[.0983,.0966,.0808],[.1033,.0761,.036],[.243,.2266,.2144]],
  OZ=[0,.1,.72,.68,.12,.4,.3,.2,.75,.45,.65,.6,.55,.2,.7,.5,.5,.55,.3,.75,.65,.3,.6,.3],OL=[.5,.4,.62,.6,.55,.5,.33,.5,.5,.33,.8,.6,.5,1.6,.4,.33,.30,.33,.28,.42,.7,.6,.3,.3];
 const bos=(r)=>{const t=new T.DataTexture2DArray(new Uint8Array(4*N).map((_,i)=>i%4==3?255:r?[128,128,210][i%4]:Math.round(Math.pow(ORT[i>>2][i%4],1/2.2)*255)),1,1,N);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.needsUpdate=true;return t};
@@ -128,4 +129,4 @@ const kapla=(m,o={})=>{const{k=6,gc=1,dunya=0,k2=0}=o,e=m.onBeforeCompile,c=m.cu
  if(k2){s.uniforms.tGr={value:o.gr};s.fragmentShader='uniform sampler2D tGr;\n'+s.fragmentShader}};m.customProgramCacheKey=()=>'dk'+[k,gc,dunya,k2]+(c?c.call(m):'');return m};
 return{U,G,NR,RG,bagla,kapla,kalite(v){U.dkV.value=v>0?1:0}}})();
 
-window.IMV='?v=48ace05e';
+window.IMV='?v=4fd609ba';

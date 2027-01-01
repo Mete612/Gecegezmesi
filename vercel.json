@@ -10,7 +10,7 @@
    ]
   },
   {
-   "source": "/(insan|doku|esya)/(.*)",
+   "source": "/(insan|doku|esya|ses|klip.bin)(.*)",
    "headers": [
     {
      "key": "Cache-Control",
