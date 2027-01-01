@@ -184,10 +184,11 @@ const isler = {
     p = p && typeof p === 'object' ? p : {};
     const ben = { d: ['menu', 'hikaye', 'eglence', 'vs'].includes(p.d) ? p.d : 'menu' };
     if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(6, Math.max(1, p.n | 0)), x: p.x === 6 ? 6 : 4, o: p.o ? 1 : 0 });
-    const [, h, o] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id], ['ZADD', 'L:acik', Date.now(), id]);
+    const [, h, o, , c] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id], ['ZADD', 'L:acik', Date.now(), id], ['GET', 'c:n:' + id]);
     const r = await liste(h), O = Array.isArray(o) ? o : Object.entries(o || {}).flat();
     r.M = {}; // okunmamış mesaj sayıları
     for (let i = 0; i < O.length; i += 2) r.M[O[i]] = +O[i + 1];
+    if (+c > 0) r.C = +c; // okunmamış bildirim sayısı
     if (kodum) r.kodum = await kodAl(id);
     if (ADMIN.includes(id)) { const [n, g] = await db('MGET', 'b:no', 'b:g:' + id); r.B = Math.max(0, (+n || 0) - (+g || 0)); }
     return r;
@@ -218,17 +219,29 @@ const isler = {
     if (m.length < 10) throw hata(400, 'Biraz daha anlat: nerede oldu, ne yapıyordun?');
     await sinir('r:b:' + id, 6, 3600);
     const ad = JSON.parse(await db('GET', 'h:' + id)).ad, no = await db('INCR', 'b:no');
-    await toplu(['HSET', 'b:h', no, JSON.stringify({ no, ad, m, b: sil(b).slice(0, 120), z: Date.now() })], ['HDEL', 'b:h', no - 300]);
+    await toplu(['HSET', 'b:h', no, JSON.stringify({ no, id, ad, m, b: sil(b).slice(0, 120), z: Date.now() })], ['HDEL', 'b:h', no - 300]);
     return {};
   },
-  // Sadece adminler: açık hatalar. sil verilirse o hata çözüldü sayılıp silinir.
+  // Oyuncunun kendi bildirimleri (çözülen hataları). ok verilirse okundu sayılır.
+  async kutum({ t, ok }) {
+    const id = await kimlik(t), [L, n] = await toplu(['LRANGE', 'c:' + id, 0, 29], ok ? ['DEL', 'c:n:' + id] : ['GET', 'c:n:' + id]);
+    return { L: L.map(x => JSON.parse(x)), n: ok ? 0 : +n || 0 };
+  },
+  // Sadece adminler: açık hatalar. sil verilirse o hata çözüldü sayılıp silinir ve yazan kişiye haber gider.
   async hatalar({ t, sil }) {
     const id = await kimlik(t);
     if (!ADMIN.includes(id)) throw hata(403, 'Bunu sadece adminler görebilir.');
-    if (sil) await db('HDEL', 'b:h', sil | 0);
+    if (sil) {
+      const x = JSON.parse(await db('HGET', 'b:h', sil | 0) || 'null');
+      // iki admin aynı anda basarsa haber bir kere gider
+      if (x && +await db('HDEL', 'b:h', sil | 0) === 1) {
+        const k = x.id || sade(x.ad);
+        await toplu(['LPUSH', 'c:' + k, JSON.stringify({ no: x.no, m: x.m, z: Date.now() })], ['LTRIM', 'c:' + k, 0, 29], ['EXPIRE', 'c:' + k, 90 * GUN], ['INCR', 'c:n:' + k], ['EXPIRE', 'c:n:' + k, 90 * GUN]);
+      }
+    }
     const [no, L] = await toplu(['GET', 'b:no'], ['HVALS', 'b:h']);
     await db('SET', 'b:g:' + id, +no || 0);
-    return { H: L.map(x => JSON.parse(x)).sort((a, b) => b.no - a.no) };
+    return { H: L.map(x => JSON.parse(x)).sort((a, b) => b.no - a.no).map(({ id, ...x }) => x) };
   },
   // Özel mesaj: m varsa gönderir, her durumda konuşmayı döndürür. Sadece arkadaşlar yazışabilir.
   async mesaj({ t, kim, m }) {
