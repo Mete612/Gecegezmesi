@@ -4640,7 +4640,7 @@ el('emob').onclick=()=>cAc();
 oku();W.setInterval(bak,1000);
 return{ac,kapa,acik,olay,xp,oku,sev,gorev,gun,al,O,get d(){return d},cAc,petAltin(){if(!HES.ad)return 0;const g=gun();if(!d.pa||d.pa[0]!=g)d.pa=[g,0];if(d.pa[1]>=30)return 0;const n=2+Math.floor(Math.random()*3);d.pa[1]+=n;MGZ.kazan(n,1);kay();const k=MGZ.d().k.pet,x=MGZ.T.pet[1].find(x=>x[0]==k);PRF.bildir((MGZ.d().pa[k]||x&&x[1]||'Hayvanın')+' bir şey buldu',n+' altın',PRF.simge({s:'g1000',r:3},52));return n}}})();
 /* ================= MESAJ KUTUSU, ALTIN ve HATA BİLDİRME ================= */
-const KUTU=window.KUTU=(()=>{const D=document,W=window,el=i=>D.getElementById(i),SURUM='9fae2a7';let B=null,oncB=null,sek='gun',yeni=false,H=null,C=0,N=null,Ny=0,Nk='';
+const KUTU=window.KUTU=(()=>{const D=document,W=window,el=i=>D.getElementById(i),SURUM='3a85e1c';let B=null,oncB=null,sek='gun',yeni=false,H=null,C=0,N=null,Ny=0,Nk='';
 const yap=(t,s,x)=>{const n=D.createElement(t);if(s)n.className=s;if(x!==undefined)n.textContent=x;return n};
 const okunan=()=>{const n=PRF.ben().mk;return n===undefined?GUNC[0].no-1:n},say=()=>GUNC.filter(g=>g.no>okunan()).length;
 const rozet=()=>{const n=HES.ad?say()+(B||0)+C:0,r=el('kutn');if(r){r.hidden=!n;r.textContent=n;el('kutb').setAttribute('aria-label',n?'Mesaj kutusu, '+n+' yeni':'Mesaj kutusu')}const a=el('kuta');if(a)a.lastChild.textContent=MGZ.yazi().replace('Altın ','');const y=el('kuty');if(y)y.hidden=!yeni};
