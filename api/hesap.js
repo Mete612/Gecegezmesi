@@ -172,6 +172,22 @@ const isler = {
     await toplu(['SET', 'q:' + id, vitrin(d, id)], puanYaz(id, ad, d));
     return { v: y };
   },
+  // Son Durak kaydı ayrı durur (sd:<id>), İLKO'nun kaydına dokunmaz.
+  async sdoku({ t }) {
+    const id = await kimlik(t);
+    await db('EXPIRE', 'o:' + ozet(t), OTURUM);
+    const [v, d] = await db('HMGET', 'sd:' + id, 'v', 'd');
+    return { v: +v || 0, d: d ? JSON.parse(d) : null };
+  },
+  async sdyaz({ t, v, d }) {
+    const id = await kimlik(t), nesne = x => x && typeof x === 'object' && !Array.isArray(x);
+    if (!nesne(d) || !['h', 'r', 'm'].every(k => nesne(d[k]))) throw hata(400, 'Kayıt bozuk.');
+    const s = JSON.stringify({ h: d.h, r: d.r, m: d.m });
+    if (s.length > 20000) throw hata(400, 'Kayıt çok büyük.');
+    const y = await db('EVAL', YAZ, 1, 'sd:' + id, v | 0, ozet(t).slice(0, 16), s);
+    if (y < 0) throw hata(409, 'Kayıt başka cihazda değişmiş.');
+    return { v: y };
+  },
   async cikis({ t }) {
     const o = 'o:' + ozet(String(t)), id = await db('GET', o);
     await db('DEL', o, ...(id ? ['p:' + id] : []));
@@ -182,8 +198,10 @@ const isler = {
     const id = await kimlik(t);
     if (kapat) { await toplu(['DEL', 'p:' + id], ['ZREM', 'L:acik', id]); return {}; }
     p = p && typeof p === 'object' ? p : {};
-    const ben = { d: ['menu', 'hikaye', 'eglence', 'vs'].includes(p.d) ? p.d : 'menu' };
+    const ben = { d: ['menu', 'hikaye', 'eglence', 'vs', 'sondurak'].includes(p.d) ? p.d : 'menu' };
     if (/^[A-Z2-9]{5}$/.test(p.k)) Object.assign(ben, { k: p.k, n: Math.min(6, Math.max(1, p.n | 0)), x: p.x === 6 ? 6 : 4, o: p.o ? 1 : 0 });
+    // Son Durak lobisi ayrı alanda: İLKO yanlışlıkla kendi lobisi sanmasın
+    if (ben.d === 'sondurak' && /^[A-Z2-9]{5}$/.test(p.sk)) Object.assign(ben, { sk: p.sk, sn: Math.min(4, Math.max(1, p.sn | 0)) });
     const [, h, o, , c] = await toplu(['SET', 'p:' + id, JSON.stringify(ben), 'EX', 150], ['HGETALL', 'a:' + id], ['HGETALL', 'n:' + id], ['ZADD', 'L:acik', Date.now(), id], ['GET', 'c:n:' + id]);
     const r = await liste(h), O = Array.isArray(o) ? o : Object.entries(o || {}).flat();
     r.M = {}; // okunmamış mesaj sayıları
