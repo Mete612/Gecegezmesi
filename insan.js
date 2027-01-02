@@ -6,7 +6,7 @@ const IMODEL=window.IMODEL=(()=>{const T=window.THREE,KS=28,TX=KS*3+6,YOL='insan
 const NB=(f)=>new T.DataTexture(f,TX,96,T.RGBAFormat,T.FloatType);
 /* ---- yükleme: aynı anda en çok 3 dosya ---- */
 const sur=()=>{while(calisan<3&&kuyruk.length){const f=kuyruk.shift();calisan++;f().catch(()=>{}).then(()=>{calisan--;sur()})}};
-const V_='?v=feb7be8e';
+const V_='?v=a6990554';
 const resim=(u,srgb,hazir)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{let g=i;if(KUC){g=document.createElement('canvas');g.width=i.width>>1;g.height=i.height>>1;g.getContext('2d').drawImage(i,0,0,g.width,g.height)}const t=new T.Texture(g);t.encoding=srgb?T.sRGBEncoding:T.LinearEncoding;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=srgb?4:1;t.needsUpdate=true;ok(t)};i.onerror=no;i.src=YOL+u+V_});
 const coz=(b)=>{const n=new DataView(b).getUint32(0,true),m=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o0=4+n;m.geo=m.lod.map(l=>{let o=o0+l.o;const N=l.n,q=new Uint16Array(b.slice(o,o+N*8));o+=N*8;const nr=new Int8Array(b.slice(o,o+N*4));o+=N*4;const uv=new Uint16Array(b.slice(o,o+N*4));o+=N*4;const ki=new Uint8Array(b.slice(o,o+N*4));o+=N*4;const ka=new Uint8Array(b.slice(o,o+N*4));o+=N*4;const ix=new Uint16Array(b.slice(o,o+l.i*2));
   const p=new Float32Array(N*4);for(let i=0;i<N;i++){for(let j=0;j<3;j++)p[i*4+j]=l.mn[j]+q[i*4+j]/65535*(l.mx[j]-l.mn[j]);p[i*4+3]=q[i*4+3]}
@@ -103,7 +103,7 @@ return{kur,yukle,YUK}})();
 /* ================= GERÇEK DOKULAR =================
    Poly Haven ve ambientCG fotoğraf dokuları (CC0). 24 doku tek bir dizi dokuda durur: bina, zemin, kaya, yol hep aynı dokuyu kullanır,
    ekran kartı doku değiştirmez. Kaplama yüzeyin yönüne göre gölgelendiricide hesaplanır, modelde UV gerekmez. */
-const DOKU=window.DOKU=(()=>{const T=window.THREE,N=24,V_='?v=feb7be8e',kucuk=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})(),B=kucuk?256:512;
+const DOKU=window.DOKU=(()=>{const T=window.THREE,N=24,V_='?v=a6990554',kucuk=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})(),B=kucuk?256:512;
 const ORT=[[.4902,.4902,.4902],[.4147,.3731,.3577],[.1544,.0968,.0797],[.2589,.1886,.13],[.3343,.3089,.2574],[.1201,.0717,.0408],[.2713,.2411,.1632],[.0883,.0642,.0449],[.188,.1584,.0917],[.2356,.1456,.0812],[.1386,.0869,.0505],[.2067,.171,.156],[.1085,.1051,.0959],[.2934,.2676,.2412],[.3794,.3015,.2061],[.6396,.5052,.3633],[.2953,.1769,.0515],[.2391,.2201,.0747],[.107,.1053,.0927],[.2768,.2687,.2435],[.1267,.1029,.0599],[.0983,.0966,.0808],[.1033,.0761,.036],[.243,.2266,.2144]],
  OZ=[0,.1,.72,.68,.12,.4,.3,.2,.75,.45,.65,.6,.55,.2,.7,.5,.5,.55,.3,.75,.65,.3,.6,.3],OL=[.5,.4,.62,.6,.55,.5,.33,.5,.5,.33,.8,.6,.5,1.6,.4,.33,.30,.33,.28,.42,.7,.6,.3,.3];
 const bos=(r)=>{const t=new T.DataTexture2DArray(new Uint8Array(4*N).map((_,i)=>i%4==3?255:r?[128,128,210][i%4]:Math.round(Math.pow(ORT[i>>2][i%4],1/2.2)*255)),1,1,N);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.needsUpdate=true;return t};
@@ -131,4 +131,4 @@ const kapla=(m,o={})=>{const{k=6,gc=1,dunya=0,k2=0}=o,e=m.onBeforeCompile,c=m.cu
  if(k2){s.uniforms.tGr={value:o.gr};s.fragmentShader='uniform sampler2D tGr;\n'+s.fragmentShader}};m.customProgramCacheKey=()=>'dk'+[k,gc,dunya,k2]+(c?c.call(m):'');return m};
 return{U,G,NR,RG,bagla,kapla,kalite(v){U.dkV.value=v>0?1:0}}})();
 
-window.IMV='?v=feb7be8e';
+window.IMV='?v=a6990554';
