@@ -61,14 +61,14 @@ const kur=(sc,o={})=>{const F=new Float32Array(TX*96*4),tex=NB(F),gi={kT:{value:
  // iki kemik: kök, hedef, kutup noktası -> orta nokta ve uç
  const ik=(r,t,pol,l1,l2,om)=>{a.subVectors(t,r);let L=a.length()||1e-4;a.multiplyScalar(1/L);const mx=(l1+l2)*.9995,mn=Math.abs(l1-l2)*1.02+.01;if(L>mx)L=mx;else if(L<mn)L=mn;t.copy(r).addScaledVector(a,L);const x=(l1*l1-l2*l2+L*L)/(2*L),h=Math.sqrt(Math.max(0,l1*l1-x*x));b.subVectors(pol,r);b.addScaledVector(a,-b.dot(a));if(b.lengthSq()<1e-7)b.set(0,-1,.2).addScaledVector(a,a.y-.2*a.z);b.normalize();om.copy(r).addScaledVector(a,x).addScaledVector(b,h)};
  const renk=(o,i,C_,g)=>{const k=o+(KS*3+i)*4;if(C_){F[k]=C_.r;F[k+1]=C_.g;F[k+2]=C_.b;F[k+3]=g===undefined?1:g}else F[k+3]=0};
- const BAS={hx:.1,o:v(),u:v(),f:v(),eL:v(),eR:v(),S:1};
+ const BAS={b:{L:{s:v(),e:v(),h:v(),k:v(),d:v(),a:v()},R:{s:v(),e:v(),h:v(),k:v(),d:v(),a:v()}},hx:.1,o:v(),u:v(),f:v(),eL:v(),eR:v(),S:1};
  /* c: karakter, P: eklem noktaları, D: eklem sıraları, N: {kod,boy,uz,F,ten,ust,alt,sac,zom,toh,kan,kafasiz,cene,goz,silah,kel} */
  const koy=(P,D,N)=>{const y=yukle(N.kod,N.acil);if(y.st!=1||n>=KAP)return null;const J=y.J,R=y.R,h=N.boy,S=h*1.62/y.mer,i0=n*TX*4,S1=S;
   // gövde
   Y.subVectors(P[D.CH],P[D.PE]).normalize();Z.copy(N.F).addScaledVector(Y,-N.F.dot(Y)).normalize();X.crossVectors(Y,Z);taban(Qt,X,Y,Z);
   a.subVectors(P[D.QL],P[D.QR]);a.addScaledVector(Y,-a.dot(Y)*.6).normalize();c.crossVectors(a,Y).normalize();d.crossVectors(c,a).normalize();taban(Qp,a,d,c);
   pe.copy(P[D.PE]).addScaledVector(Y,.72*h-(y.mer-J.pel.y)*S);
-  yaz(i0,0,Qp,S,J.pel,pe);Qm.slerpQuaternions?Qm.slerpQuaternions(Qp,Qt,.5):Qm.copy(Qp).slerp(Qt,.5);ote(p1,pe,Qm,S,J.pel,J.spi);yaz(i0,1,Qm,S,J.spi,p1);ote(p2,p1,Qm,S,J.spi,J.che);yaz(i0,2,Qt,S,J.che,p2);
+  const Sg=N.dar?S*.84:S;yaz(i0,0,Qp,N.dar?S*.93:S,J.pel,pe);Qm.slerpQuaternions?Qm.slerpQuaternions(Qp,Qt,.5):Qm.copy(Qp).slerp(Qt,.5);ote(p1,pe,Qm,S,J.pel,J.spi);yaz(i0,1,Qm,Sg,J.spi,p1);ote(p2,p1,Qm,S,J.spi,J.che);yaz(i0,2,Qt,Sg,J.che,p2);
   // kafa
   Y.subVectors(P[D.HE],P[D.NK]).normalize();Z.subVectors(P[D.NO],P[D.HE]);Z.addScaledVector(Y,-Z.dot(Y)).normalize();X.crossVectors(Y,Z);taban(Qh,X,Y,Z);Qn.copy(Qt).slerp(Qh,.5);
   ote(p3,p2,Qt,S,J.che,J.nek);ote(p4,p3,Qn,S,J.nek,J.hea);yaz(i0,3,Qn,S,J.nek,p3);const Sk=N.kafasiz?.0001:S;yaz(i0,4,Qh,Sk,J.hea,p4);
@@ -87,13 +87,13 @@ const kur=(sc,o={})=>{const F=new Float32Array(TX*96*4),tex=NB(F),gi={kT:{value:
     // bilek dönüşünün yarısı ön kola biner
     Q5.copy(Q3).invert().premultiply(Q4);const w=Q5.x*d.x+Q5.y*d.y+Q5.z*d.z;let t=2*Math.atan2(w,Q5.w);if(t>Math.PI)t-=2*Math.PI;if(t<-Math.PI)t+=2*Math.PI;QT.setFromAxisAngle(d,Math.max(-1.3,Math.min(1.3,t*.55)));Q3.premultiply(QT)}
    else{c.subVectors(P[K.P],P[K.H]).normalize();if(c.lengthSq()<.5)c.copy(d);const o=c.dot(d);if(o<.5)c.addScaledVector(d,.5-o).normalize();const av=N.avuc&&N.avuc[s];if(av){Z.copy(av).addScaledVector(c,-av.dot(c)).normalize();X.crossVectors(c,Z);taban(Q4,X,c,Z);Q4.multiply(R['hq'+s]);Q5.copy(Q3).invert().premultiply(Q4);const w=Q5.x*d.x+Q5.y*d.y+Q5.z*d.z;let t=2*Math.atan2(w,Q5.w);if(t>Math.PI)t-=2*Math.PI;if(t<-Math.PI)t+=2*Math.PI;QT.setFromAxisAngle(d,Math.max(-1.3,Math.min(1.3,t*.55)));Q3.premultiply(QT)}else cevir(Q4,Q3,R['e'+s],c)}
-   yaz(i0,B+2,Q3,S,J['el'+s],el);yaz(i0,B+3,Q4,S,J['ha'+s],tg);
-   const kv=sl?sl.k:N.pence?[.55,.75,.1]:N.yumruk?[1.25,1.5,.7]:[.30,.42,.15],yn=sg?-1:1;ote(p5,tg,Q4,S,J['ha'+s],J['f1'+s]);Q1.setFromAxisAngle(R['kx'+s],kv[0]*yn*KV);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+4,Q5,S,J['f1'+s],p5);ote(a,p5,Q5,S,J['f1'+s],J['f2'+s]);Q1.setFromAxisAngle(R['kx'+s],(kv[0]+kv[1])*yn*KV);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+5,Q5,S,J['f2'+s],a);
+   yaz(i0,B+2,Q3,S,J['el'+s],el);{const w=BAS.b[s];w.s.copy(sh);w.e.copy(el);w.h.copy(tg)}yaz(i0,B+3,Q4,S,J['ha'+s],tg);
+   const kv=sl?sl.k:N.pence?[.55,.75,.1]:N.tut?[.85,1.05,.4]:N.yumruk?[1.25,1.5,.7]:[.30,.42,.15],yn=sg?-1:1;ote(p5,tg,Q4,S,J['ha'+s],J['f1'+s]);Q1.setFromAxisAngle(R['kx'+s],kv[0]*yn*KV);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+4,Q5,S,J['f1'+s],p5);ote(a,p5,Q5,S,J['f1'+s],J['f2'+s]);Q1.setFromAxisAngle(R['kx'+s],(kv[0]+kv[1])*yn*KV);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+5,Q5,S,J['f2'+s],a);
    ote(p5,tg,Q4,S,J['ha'+s],J['th'+s]);Q1.setFromAxisAngle(R['tx'+s],kv[2]);Q5.multiplyQuaternions(Q4,Q1);yaz(i0,B+6,Q5,S,J['th'+s],p5)}
   // bacaklar
   for(const s of'LR'){const sg=s=='L',B=sg?22:25,K=sg?D.L:D.R;ote(hi,pe,Qp,S,J.pel,J['hi'+s]);c.subVectors(P[K.T],P[K.F]).normalize();d.subVectors(P[K.N],P[K.F]).normalize();d.addScaledVector(c,-d.dot(c)).normalize();c.addScaledVector(d,.13).normalize();d.addScaledVector(c,-d.dot(c)).normalize();
    an.copy(P[K.F]).addScaledVector(d,J['an'+s].y*S-.045*h);X.crossVectors(d,c);taban(Q3,X,d,c);ik(hi,an,P[K.N],R['lt'+s]*S,R['lc'+s]*S,kn);
-   c.subVectors(kn,hi).normalize();d.subVectors(an,kn).normalize();e.crossVectors(c,d);cevir(Q1,Qp,R['t'+s],c);burk(Q1,c,R['ht'+s],e,1);yaz(i0,B,Q1,S,J['hi'+s],hi);cevir(Q2,Q1,R['c'+s],d);yaz(i0,B+1,Q2,S,J['ne'+s],kn);yaz(i0,B+2,Q3,S,J['an'+s],an)}
+   c.subVectors(kn,hi).normalize();d.subVectors(an,kn).normalize();e.crossVectors(c,d);cevir(Q1,Qp,R['t'+s],c);burk(Q1,c,R['ht'+s],e,1);yaz(i0,B,Q1,S,J['hi'+s],hi);cevir(Q2,Q1,R['c'+s],d);yaz(i0,B+1,Q2,S,J['ne'+s],kn);{const w=BAS.b[s];w.k.copy(hi);w.d.copy(kn);w.a.copy(an)}yaz(i0,B+2,Q3,S,J['an'+s],an)}
   renk(i0,0,N.ten);renk(i0,1,N.ust);renk(i0,2,N.alt);renk(i0,3,N.sac);renk(i0,5,N.canta);const k=i0+(KS*3+4)*4;F[k]=N.zom||0;F[k+1]=N.toh||0;F[k+2]=N.kan||0;F[k+3]=N.kel||N.kafasiz?1:0;
   const m=N.uz,l=Math.min(3,(m<LD[0]?0:m<LD[1]?1:m<LD[2]?2:3)),g=grup(y,l);if(g.k<KAP)g.s.array[g.k++]=n;n++;return BAS};
  const KV=-1;let LD=[4.5,13,30];
